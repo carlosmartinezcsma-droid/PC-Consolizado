@@ -2,6 +2,12 @@
 
 Una interfaz en español para usar un PC Windows desde el sofá con un mando Xbox o compatible XInput. Incluye Playnite 10.68 independiente, el tema Sala basado en PS5ish, AppHub, LogrosPC y Sala Multimedia con navegador web. Versión preliminar 0.1.0 para Windows 10/11 x64. Pruebas realizadas en Windows 11 en un equipo.
 
+## Descargar para Windows x64
+
+[**Instalador .exe**](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.0/SalaPC-0.1.0-Setup.exe) · [**Portable .zip**](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.0/SalaPC-0.1.0-Portable.zip) · [Sumas SHA-256](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.0/SHA256SUMS.txt)
+
+Cada descarga ocupa unos 366 MiB. Elige solo una. Para compilar el proyecto, consulta la [guía de compilación](BUILD.md).
+
 ## Empezar
 
 En **Releases** descarga uno de estos dos archivos. Los enlaces que GitHub llama «Source code» son para desarrolladores.
