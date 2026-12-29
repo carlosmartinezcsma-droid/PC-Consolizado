@@ -7,12 +7,12 @@ using System.Windows.Forms;
 using System.Drawing;
 using System.Threading.Tasks;
 class Setup:Form{
- readonly string dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","SalaPC");
+ readonly string dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","SalaPC-0.1.1");
  Label status=new Label{Left=32,Top=104,Width=492,Height=75,ForeColor=Color.LightSteelBlue};
  Button go=new Button{Left=32,Top=199,Height=46,Width=205,Text="Instalar y abrir",FlatStyle=FlatStyle.Flat,BackColor=Color.RoyalBlue};
  ProgressBar bar=new ProgressBar{Left=32,Top=180,Width=477,Height=5};
  Setup(){
-  Text="Sala PC  ·  0.1.0";ClientSize=new Size(548,278);StartPosition=FormStartPosition.CenterScreen;
+  Text="Sala PC  ·  0.1.1";ClientSize=new Size(548,278);StartPosition=FormStartPosition.CenterScreen;
   FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;BackColor=Color.FromArgb(10,22,43);ForeColor=Color.White;Font=new Font("Segoe UI",11);
   Controls.Add(new Label{Left=30,Top=21,Width=480,Height=56,Text="Sala PC",Font=new Font("Segoe UI",27,FontStyle.Bold)});
   Controls.Add(new Label{Left=32,Top=76,Width=477,Height=26,Text="Juegos, aplicaciones y multimedia con mando"});
@@ -28,7 +28,7 @@ class Setup:Form{
     }
     string exe=Path.Combine(dir,"SalaPC.exe");
     string desktop=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-    string shortcut=Path.Combine(desktop,"Sala PC.lnk");
+    string shortcut=Path.Combine(desktop,"Sala PC 0.1.1.lnk");
     if(Directory.Exists(desktop)&&!File.Exists(shortcut)){
      try{
       dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));

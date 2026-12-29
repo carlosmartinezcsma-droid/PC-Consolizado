@@ -1,6 +1,6 @@
 {
   "name": "sala-pc-media",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Launcher tipo Smart TV para PC: navega servicios de streaming con mouse o mando, con teclado en pantalla automatico.",
   "main": "src/main.js",
   "scripts": {

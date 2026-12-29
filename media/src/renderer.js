@@ -246,6 +246,28 @@ function openFocused() {
   if (app) openApp(app);
 }
 
+const webBar=document.createElement('div');
+webBar.style.cssText='display:none;position:fixed;inset:0 0 auto;height:64px;background:#091529;color:white;align-items:center;gap:1.3vw;padding:0 2vw;font:500 clamp(15px,1.1vw,24px) Segoe UI;z-index:1000';
+webBar.innerHTML='<button style="color:white;background:none;border:0;font:inherit;cursor:pointer">‹ B  Atrás</button><input aria-label="Buscar o escribir una dirección" autocomplete="off" spellcheck="false" placeholder="Busca o escribe una dirección web" style="min-width:0;flex:1;border:1px solid #7193bc;border-radius:32px;background:#172d4a;color:white;font:inherit;padding:7px 20px"><span>X  Buscar　 Y  Sala</span>';
+document.body.append(webBar);
+const address=webBar.querySelector('input');
+let webUrl='',editing=false;
+window.launcher.onWebUrl(url=>{if(currentService==='web'){webUrl=url;if(!editing)address.value=url}});
+function webEdit(){
+ if(currentService!=='web'||editing)return;
+ if(mode==='keyboard')hideKeyboard();
+ editing=true;address.value='';address.focus();showKeyboard();
+}
+address.onclick=webEdit;
+address.oninput=()=>{if(!editing)webEdit();buffer=address.value;updatePreview()};
+webBar.querySelector('button').onclick=()=>{handleBackAction();window.launcher.webGo(null)};
+async function submitAddress(){
+ const text=address.value.trim();
+ hideKeyboard();
+ if(text&&!await window.launcher.webGo(text))address.value='Usa una dirección HTTPS o busca por palabras';
+}
+
+
 async function openApp(app) {
   if (!app) return;
 
@@ -292,6 +314,7 @@ async function openApp(app) {
   // El servicio ocupa toda la ventana hasta abrir el teclado.
   window.launcher.setInsets(SERVICE_BAR_H, 0);
   window.launcher.openService({ id: app.id, url: app.url });
+  if(app.id==='web')webEdit();
 }
 
 // Aviso transitorio abajo del launcher.
