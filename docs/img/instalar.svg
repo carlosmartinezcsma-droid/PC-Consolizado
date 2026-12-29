@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="82" viewBox="0 0 384 82">
+<rect x="1" y="1" width="382" height="80" rx="18" fill="#83e6ff" stroke="#54b4e4" stroke-width="2"/>
+<g stroke="#092342" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(28 22)"><path d="M19 2v23M9 16l10 10 10-10M3 25v10h32V25"/></g>
+<text x="85" y="49" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#092342">Instalador</text>
+<text x="352" y="48" font-family="Segoe UI,Arial,sans-serif" font-size="20" text-anchor="end" fill="#0a4161">.EXE</text></svg>

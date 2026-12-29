@@ -1,37 +1,133 @@
-# Sala PC
+<p align="center"><img src="docs/img/sala.svg" alt="Sala PC para Windows x64" width="100%"></p>
 
-Una interfaz en español para usar un PC Windows desde el sofá con un mando Xbox o compatible XInput. Incluye Playnite 10.68 independiente, el tema Sala basado en PS5ish, AppHub, LogrosPC y Sala Multimedia con navegador web. Versión preliminar 0.1.0 para Windows 10/11 x64. Pruebas realizadas en Windows 11 en un equipo.
+<h1 align="center">Tu PC, listo para jugar desde el sofá</h1>
 
-## Descargar para Windows x64
+<p align="center">Abre un juego de Steam, consulta tus trofeos o pasa a YouTube con el mismo mando.<br>Un menú a pantalla completa en español para tu televisor o monitor.</p>
 
-[**Instalador .exe**](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.0/SalaPC-0.1.0-Setup.exe) · [**Portable .zip**](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.0/SalaPC-0.1.0-Portable.zip) · [Sumas SHA-256](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.0/SHA256SUMS.txt)
+<p align="center">
+  <a href="https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SalaPC-0.1.1-Setup.exe"><img src="docs/img/instalar.svg" width="38%" alt="Descargar instalador para Windows (.exe)"></a>
+  &nbsp;
+  <a href="https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SalaPC-0.1.1-Portable.zip"><img src="docs/img/portable.svg" width="38%" alt="Descargar versión portable (.zip)"></a>
+</p>
 
-Cada descarga ocupa unos 366 MiB. Elige solo una. Para compilar el proyecto, consulta la [guía de compilación](BUILD.md).
+<p align="center"><a href="https://github.com/carlosmartinezcsma-droid/SalaPC/releases/tag/v0.1.1">Versión 0.1.1</a> · 366 MiB por descarga · <a href="https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SHA256SUMS.txt">Verificar SHA-256</a></p>
 
-## Empezar
+![Pestaña Juegos de Sala PC con una fila de carátulas, fondo del juego seleccionado, botón Iniciar y progreso de trofeos](docs/img/juegos.jpg)
 
-En **Releases** descarga uno de estos dos archivos. Los enlaces que GitHub llama «Source code» son para desarrolladores.
+**Funciona en PC de escritorio y portátiles con Windows 10 u 11 de 64 bits (x64).** No necesitas activar el modo Xbox, instalar AnyFSE ni tener Playnite configurado. Conecta un mando Xbox o compatible con XInput y abre Sala PC desde Windows.
 
-- **SalaPC-0.1.0-Setup.exe**. Pulsa **Instalar y abrir**. Instala en %LOCALAPPDATA%\Programs\SalaPC y crea un acceso en el escritorio. No requiere permisos de administrador. El ejecutable no tiene firma comercial. Comprueba su SHA-256 con SHA256SUMS.txt.
-- **SalaPC-0.1.0-Portable.zip**. Extrae todo en una ruta corta con permisos de escritura, por ejemplo D:\SalaPC. Abre **SalaPC.exe**. No ejecutes desde el ZIP. No compartas la carpeta una vez usada, pues contendrá datos de sesión.
+[Primer inicio](#primer-inicio) · [Juegos y trofeos](#juegos-y-trofeos) · [Multimedia](#multimedia) · [Controles](#controles) · [Preguntas frecuentes](#preguntas-frecuentes)
 
-Reserva 1 GB más espacio para carátulas. Requiere Windows actualizado con .NET Framework 4.8 y los componentes multimedia de Windows. Cierra otras instancias de Playnite antes de abrir el menú completo. Si ya tienes Playnite, se conservará su instalación. En el primer arranque espera a que termine la importación. Si no hay juegos, entra en Multimedia o Apps. Para desinstalar, cierra Sala, guarda tu biblioteca si la quieres conservar y elimina su carpeta y el acceso directo. El instalador abre una instalación existente y no la sobrescribe.
+## Primer inicio
+
+| Elige una descarga | Cómo empezar |
+| --- | --- |
+| **[Instalador EXE](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SalaPC-0.1.1-Setup.exe)** · Recomendado | Pulsa **Instalar y abrir**. Después usa el acceso **Sala PC 0.1.1** del escritorio. Se instala para tu usuario sin pedir permisos de administrador. |
+| **[Portable ZIP](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SalaPC-0.1.1-Portable.zip)** | Extrae **todo** el ZIP en una carpeta con permisos de escritura, por ejemplo `D:\SalaPC`. Abre **SalaPC.exe** desde esa carpeta. |
+
+Antes de empezar, cierra otras instancias de Playnite. Reserva **1 GB libre** más espacio para carátulas. Necesitas .NET Framework 4.8 y los componentes multimedia de Windows. El instalador aún no tiene firma digital comercial. Puedes comprobar su integridad con [las sumas de la versión](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SHA256SUMS.txt).
+
+La primera vez, deja que termine la importación de juegos y carátulas. Mientras tanto, entra en **Multimedia → Sala Multimedia** para explorar el resto del menú.
+
+> **¿Vienes de la 0.1.0?** La 0.1.1 recupera la barra del navegador y corrige el regreso desde Multimedia. Se instala en una carpeta independiente. Conserva la anterior si necesitas sus datos. Las sesiones y los cambios manuales no se trasladan automáticamente.
+
+## Juegos y trofeos
+
+Elige un juego y verás su fondo, el botón **Iniciar** y el progreso de logros cuando haya datos disponibles. En **Trofeos** puedes alternar entre los que ya obtuviste y los pendientes. Pulsa **F8** si usas teclado.
+
+| Ficha del juego | Trofeos pendientes |
+| :---: | :---: |
+| [![Ficha con el fondo y el logotipo del juego](docs/img/ficha.jpg)](docs/img/ficha.jpg) | [![Detalle de trofeos, requisitos y progreso por juego](docs/img/trofeos.jpg)](docs/img/trofeos.jpg) |
+
+- **Steam, Epic Games y Xbox para PC.** Las integraciones de Playnite detectan juegos instalados. Algunas bibliotecas requieren iniciar sesión o configurar la integración. Los títulos de Game Pass dependen de lo que detecte la integración de Xbox.
+- **Juegos y Biblioteca.** En Juegos aparecen los títulos instalados que Sala reconoce. Biblioteca reúne todas las entradas importadas, incluidas las que ya no están instaladas. Si falta una carátula, Sala puede crear una con las iniciales.
+- **Actualización automática.** Sala comprueba cambios cada 60 segundos mientras el menú está activo. Pausa la comprobación durante las partidas detectadas, incluso las iniciadas fuera de Playnite, y solicita una actualización al terminar.
+- **Logros locales.** El panel lee datos compatibles de Steam y Dusklight. La disponibilidad depende de los archivos presentes en el equipo. No todos los juegos ni todas las tiendas ofrecen estos datos.
+- **Aplicaciones organizadas.** AppHub busca programas y accesos directos para agruparlos en **Apps**, **Navegadores**, **Comunicaciones** y **Emuladores**. También hay detección para NVIDIA App, Configuración de Windows y ciertas carpetas de Eden, Fritchii y Dusklight.
+
+## Multimedia
+
+![Pantalla de Sala Multimedia con YouTube seleccionado, navegador y plataformas de vídeo y música](docs/img/multimedia.jpg)
+
+Entra directamente a **YouTube**, **HBO Max**, **Crunchyroll** o **Navegador web** desde Playnite. Abre **Sala Multimedia** para ver la fila completa y cambiar de categoría con **LB / RB**.
+
+| Vídeo | Música y directos | Web |
+| --- | --- | --- |
+| YouTube en interfaz de TV, Netflix, HBO Max, Crunchyroll, Disney+, Prime Video, Paramount+, Apple TV+ y Tubi | Spotify, Twitch, Pluto TV y Plex | Búsqueda con Brave Search, direcciones HTTPS, historial de navegación y teclado en pantalla |
+
+| Música | Navegador y teclado |
+| :---: | :---: |
+| [![Categoría Música con Spotify seleccionado](docs/img/musica.jpg)](docs/img/musica.jpg) | [![Búsqueda escrita desde el teclado de Sala](docs/img/teclado.jpg)](docs/img/teclado.jpg) |
+
+**Calidad de vídeo.** Sala intenta seleccionar la mayor calidad disponible en reproductores compatibles. Pulsa **Vista** para consultar la resolución que detecta el reproductor. Un televisor 4K puede recibir vídeo a 720p o 1080p según el título, el plan, el navegador y el DRM.
+
+**Servicios externos.** Se abren en perfiles separados de Chrome, Brave o Edge, en ese orden de preferencia. Las plataformas pueden pedir una cuenta, suscripción o verificación y variar según el país. Sala incluye filtros locales para ciertos anuncios, sin garantía de bloquearlos todos.
+
+<details>
+<summary><strong>Cómo activar el control avanzado y el indicador de resolución en Crunchyroll</strong></summary>
+
+El control básico usa el auxiliar de Windows. La navegación avanzada y el indicador requieren una extensión opcional que actúa en Crunchyroll.
+
+1. Abre Crunchyroll desde Sala e identifica el perfil dedicado que se abre para este servicio.
+2. En ese perfil, abre la página de extensiones del navegador y activa el modo de desarrollador.
+3. Elige **Cargar descomprimida** y selecciona la carpeta `Multimedia\resources\app\Indicador` dentro de tu instalación de Sala.
+4. Cierra Crunchyroll y ábrelo de nuevo desde Multimedia.
+
+El navegador pide autorización local. La carpeta debe permanecer en su ubicación.
+
+</details>
 
 ## Controles
 
-- En Playnite, usa la cruceta, A para aceptar y B para volver. En Multimedia abre **Sala Multimedia** para ver todas las plataformas.
-- En el navegador, X abre la búsqueda, la cruceta elige enlaces o letras, A selecciona, Start envía, B retrocede y Y vuelve a Multimedia. Stick derecho para el puntero e izquierdo para desplazar. En algunos sitios solo funciona el puntero.
-- YouTube usa interfaz de TV. En servicios compatibles, el botón Vista muestra la resolución detectada. La calidad y la disponibilidad dependen de la web, el plan, el país, el navegador y el DRM. No se garantiza 4K ni bloqueo de todos los anuncios.
+Referencia para mando Xbox o compatible con XInput. Los controles de cada juego y algunas webs pueden variar.
 
-## Qué detecta
+| Botón | En Sala Multimedia |
+| --- | --- |
+| **Cruceta** y **A** | Muévete por las tarjetas, enlaces o letras y confirma la selección. |
+| **B** | Cierra el teclado o retrocede. En el menú principal de Multimedia vuelve a Playnite. |
+| **Y** | Vuelve al menú de Multimedia desde un servicio compatible. |
+| **X** | Abre la barra de búsqueda en el navegador. Con el teclado abierto, borra una letra. En reproductores compatibles alterna pausa y reproducción. |
+| **Menú ≡ / Start** | Abre los ajustes de Multimedia o envía la búsqueda si el teclado está abierto. |
+| **LB / RB** | Cambia de categoría. En el teclado, LB borra y RB añade un espacio. |
+| **Stick derecho** | Mueve el puntero. Pulsa **A** para hacer clic tras moverlo. |
+| **Stick izquierdo** | Desplaza la página hacia arriba o abajo. |
+| **Vista ⧉** | Muestra la resolución del vídeo cuando el servicio permite leerla. |
 
-Se buscan juegos instalados mediante las integraciones de Steam, Epic y Xbox. La comprobación periódica se programa cada 60 segundos en el menú y se pausa durante partidas detectadas. Los logros dependen de datos locales compatibles de Steam y Dusklight. Se generan imágenes con iniciales si faltan carátulas. AppHub examina accesos y aplicaciones instaladas. También se buscan Eden, Dusklight y Fritchii en carpetas reconocibles en la raíz de discos fijos. No se incluyen juegos, ROM, emuladores, tiendas, cuentas, música de fondo, AnyFSE, cambios de Windows ni Android. Las bibliotecas completas pueden requerir configurar cada integración en Playnite de escritorio.
+<details>
+<summary><strong>Ajustar la imagen al televisor</strong></summary>
 
-## Multimedia y privacidad
+Desde el menú de Multimedia pulsa **Menú ≡**. Puedes alternar entre ventana y pantalla completa, elegir un tamaño, ajustar el zoom y volver a encajar la vista si aparece una franja negra. El zoom cambia el tamaño de la interfaz, no la resolución del vídeo.
 
-Las webs externas requieren Chrome, Brave o Edge instalado. Se intenta en ese orden. Usan perfiles separados y algunas requieren iniciar sesión o suscripción. El perfil de los servicios externos compatibles utiliza un puerto local de depuración dinámico para los controles. No lo uses para navegar por sitios sensibles ni compartas el perfil. El buscador utiliza Brave Search. Playnite y sus extensiones pueden descargar metadatos e imágenes. Los datos se guardan dentro de Sala, aunque Windows y los servicios externos pueden crear archivos temporales y registros propios. Las credenciales protegidas por Windows no siempre se trasladan entre equipos.
+![Panel de ajustes de pantalla, zoom y teclado de Sala Multimedia](docs/img/ajustes.jpg)
 
-En Crunchyroll el control básico utiliza el auxiliar de Windows. Para integrar la selección avanzada y el indicador de resolución se incluye una extensión opcional en Multimedia\resources\app\Indicador. En el perfil exclusivo de Crunchyroll abre la página de extensiones, activa el modo de desarrollador, elige **Cargar descomprimida** y selecciona esa carpeta. El navegador requiere autorización local. Las webs y sus medidas de compatibilidad pueden cambiar.
+</details>
+
+## Preguntas frecuentes
+
+**¿Necesito un portátil, una consola Xbox o el modo Xbox de Windows?**  
+No. Puedes ejecutar Sala desde el escritorio en un PC de sobremesa, un mini PC o un portátil x64 compatible. Un televisor es opcional. La referencia a Xbox en los controles describe la disposición de los botones del mando.
+
+**¿Qué pasa si ya tengo Playnite?**  
+Sala incluye una copia independiente de Playnite 10.68. Tu instalación y tu biblioteca anteriores se conservan. Si Playnite ya está abierto, el lanzador permite entrar solo a Multimedia. Cierra la otra instancia para usar el menú completo.
+
+**¿Qué pasa si no aparece un juego o una aplicación?**  
+Comprueba que esté instalado y que su tienda lo reconozca. Vuelve al menú y espera un ciclo de actualización. Para añadir títulos manualmente o configurar tiendas abre `Playnite.DesktopApp.exe` desde la carpeta de Sala, con el modo de pantalla completa cerrado.
+
+**¿Qué incluye la descarga?**  
+El menú, Playnite, el tema, las integraciones y los controles de Multimedia. Los juegos y servicios de las capturas son ejemplos. No se distribuyen juegos, ROM, emuladores, suscripciones ni cuentas.
+
+**¿Qué datos se guardan?**  
+La biblioteca y los perfiles se crean en la carpeta de Sala. El sistema y las plataformas pueden crear archivos temporales adicionales. Playnite puede descargar metadatos y carátulas. Para controlar ciertos servicios externos se usa un puerto local de depuración en el perfil dedicado. Evita usar ese perfil para tareas sensibles. **No compartas tu carpeta portable después de usarla**. Comparte el ZIP original.
+
+**¿Cómo desinstalo Sala?**  
+Cierra Sala y guarda los datos que desees conservar. Elimina únicamente la carpeta de esta versión y su acceso directo. El instalador usa `%LOCALAPPDATA%\Programs\SalaPC-0.1.1`. Para el portable, usa la carpeta donde extrajiste el ZIP.
+
+## Colabora
+
+La versión 0.1.1 se ha probado en un equipo con Windows 11. Si la pruebas en otro equipo, [cuéntanos cómo te fue](https://github.com/carlosmartinezcsma-droid/SalaPC/issues/new). Indica tu versión de Windows, el mando, la pantalla y los pasos para reproducir el problema. Oculta cualquier dato personal en las capturas.
+
+[Guía de compilación](BUILD.md) · [Historial de versiones](https://github.com/carlosmartinezcsma-droid/SalaPC/releases) · [Informar de un problema](https://github.com/carlosmartinezcsma-droid/SalaPC/issues)
+
 
 ## Créditos
 
@@ -39,4 +135,5 @@ En Crunchyroll el control básico utiliza el auxiliar de Windows. Para integrar 
 - [PS5ish](https://github.com/davidkgriggs/PS5ish), David Griggs, adaptado para Sala. Ver licenses.
 - Couch Launcher de Sebastian, con modificaciones locales. Partes de [VacuumTube](https://github.com/shy1132/VacuumTube) según media/src/VacuumTube-LICENSE.txt. Electron y módulos con sus avisos originales.
 - Proyecto comunitario independiente. Las marcas y los logotipos pertenecen a sus titulares. No está afiliado con Sony ni con los proveedores de contenido.
+
 

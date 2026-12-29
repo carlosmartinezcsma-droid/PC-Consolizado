@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 164" width="1100" height="164" role="img" aria-label="Sala PC. Juegos y multimedia para Windows">
+<defs>
+ <linearGradient id="base" x2="1" y2=".18"><stop stop-color="#060d1b"/><stop offset=".63" stop-color="#102d5a"/><stop offset="1" stop-color="#134080"/></linearGradient>
+ <linearGradient id="ice" x2="1" y2=".35"><stop stop-color="#93fcff"/><stop offset="1" stop-color="#53a7ff"/></linearGradient>
+ <pattern id="wave" width="1100" height="164" patternUnits="userSpaceOnUse">
+ <path d="M410 206 C640 190 800 -120 1140 83" stroke="#6bdafa" stroke-opacity="0.09" fill="none" stroke-width="1.4"/>
+<path d="M410 211 C640 182 800 -104 1140 77" stroke="#6bdafa" stroke-opacity="0.10" fill="none" stroke-width="1.4"/>
+<path d="M410 216 C640 174 800 -88 1140 71" stroke="#6bdafa" stroke-opacity="0.11" fill="none" stroke-width="1.4"/>
+<path d="M410 221 C640 166 800 -72 1140 65" stroke="#6bdafa" stroke-opacity="0.12" fill="none" stroke-width="1.4"/>
+<path d="M410 226 C640 158 800 -56 1140 59" stroke="#6bdafa" stroke-opacity="0.13" fill="none" stroke-width="1.4"/>
+<path d="M410 231 C640 150 800 -40 1140 53" stroke="#6bdafa" stroke-opacity="0.14" fill="none" stroke-width="1.4"/>
+<path d="M410 236 C640 142 800 -24 1140 47" stroke="#6bdafa" stroke-opacity="0.16" fill="none" stroke-width="1.4"/>
+<path d="M410 241 C640 134 800 -8 1140 41" stroke="#6bdafa" stroke-opacity="0.17" fill="none" stroke-width="1.4"/>
+<path d="M410 246 C640 126 800 8 1140 35" stroke="#6bdafa" stroke-opacity="0.18" fill="none" stroke-width="1.4"/>
+<path d="M410 251 C640 118 800 24 1140 29" stroke="#6bdafa" stroke-opacity="0.19" fill="none" stroke-width="1.4"/>
+<path d="M410 256 C640 110 800 40 1140 23" stroke="#6bdafa" stroke-opacity="0.20" fill="none" stroke-width="1.4"/>
+<path d="M410 261 C640 102 800 56 1140 17" stroke="#6bdafa" stroke-opacity="0.21" fill="none" stroke-width="1.4"/>
+<path d="M410 266 C640 94 800 72 1140 11" stroke="#6bdafa" stroke-opacity="0.22" fill="none" stroke-width="1.4"/>
+<path d="M410 271 C640 86 800 88 1140 5" stroke="#6bdafa" stroke-opacity="0.23" fill="none" stroke-width="1.4"/>
+<path d="M410 276 C640 78 800 104 1140 -1" stroke="#6bdafa" stroke-opacity="0.24" fill="none" stroke-width="1.4"/>
+<path d="M410 281 C640 70 800 120 1140 -7" stroke="#6bdafa" stroke-opacity="0.26" fill="none" stroke-width="1.4"/>
+<path d="M410 286 C640 62 800 136 1140 -13" stroke="#6bdafa" stroke-opacity="0.27" fill="none" stroke-width="1.4"/>
+<path d="M410 291 C640 54 800 152 1140 -19" stroke="#6bdafa" stroke-opacity="0.28" fill="none" stroke-width="1.4"/>
+<path d="M410 296 C640 46 800 168 1140 -25" stroke="#6bdafa" stroke-opacity="0.29" fill="none" stroke-width="1.4"/>
+<path d="M410 301 C640 38 800 184 1140 -31" stroke="#6bdafa" stroke-opacity="0.30" fill="none" stroke-width="1.4"/>
+<path d="M410 306 C640 30 800 200 1140 -37" stroke="#6bdafa" stroke-opacity="0.31" fill="none" stroke-width="1.4"/>
+ </pattern>
+</defs>
+<rect width="1100" height="164" rx="23" fill="url(#base)"/>
+<rect x="400" width="700" height="164" rx="23" fill="url(#wave)"/>
+<g transform="translate(48 38)" fill="none" stroke="url(#ice)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M36 12 H78 Q97 12 102 34 L111 70 C114 86 99 89 91 80 L73 62 H42 L24 80 C16 89 1 86 4 70 L13 34 Q18 12 36 12 Z"/>
+<path stroke="white" d="M25 37h20M35 27v20"/><circle cx="75" cy="42" r="5.4" fill="#fff" stroke="none"/><circle cx="87" cy="30" r="5.4" fill="#fff" stroke="none"/></g>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="188" y="105" font-size="71" letter-spacing="-3" font-weight="700" fill="white">Sala <tspan fill="#83dbff">PC</tspan></text>
+<g transform="translate(861 56)"><rect width="195" height="52" rx="26" fill="#081a36" stroke="#78d6fa" stroke-opacity=".65"/><text x="98" y="33" fill="#dcf6ff" font-size="19" text-anchor="middle" font-weight="600" letter-spacing="1.2">WINDOWS x64</text></g></g></svg>
