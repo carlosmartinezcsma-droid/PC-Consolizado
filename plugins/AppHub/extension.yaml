@@ -1,0 +1,6 @@
+Id: AppHubWindows_38df66b1-552a-4f32-99e6-ba171ca389a1
+Name: AppHub Windows
+Author: Sala PC
+Version: 1.0.0
+Module: AppHub.psm1
+Type: Script

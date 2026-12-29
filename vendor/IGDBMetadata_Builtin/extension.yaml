@@ -1,0 +1,7 @@
+﻿Id: IGDBMetadata_Builtin
+Name: IGDB metadata provider
+Author: Playnite
+Version: 2.15
+Module: IGDBMetadata.dll
+Type: MetadataProvider
+Icon: Resources\igdbicon.png

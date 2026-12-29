@@ -1,0 +1,18 @@
+{
+  "name": "sala-pc-media",
+  "version": "0.1.0",
+  "description": "Launcher tipo Smart TV para PC: navega servicios de streaming con mouse o mando, con teclado en pantalla automatico.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "Sebastian",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "45.8.2"
+  },
+  "dependencies": {
+    "chrome-remote-interface": "^0.34.0"
+  },
+  "productName": "Sala Multimedia"
+}

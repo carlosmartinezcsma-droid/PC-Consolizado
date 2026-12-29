@@ -1,0 +1,52 @@
+/* Sala · Multimedia */
+:root{--edge:6vw;--size:min(7.05vw,13.2vh);--bg:#070c17}
+body{font-family:"Segoe UI Variable","Segoe UI",sans-serif}
+#launcher{isolation:isolate;background:#070b15}
+#hero{position:absolute;inset:0;overflow:hidden}
+#hero-bg{background:radial-gradient(ellipse at 79% 58%,color-mix(in srgb,var(--accent) 55%,#102342),transparent 64%),linear-gradient(135deg,#060813,#192640)}
+#hero.has-art #hero-photo,#hero.art-portrait #hero-photo{inset:0;background-size:cover;background-position:center 32%;transition:opacity .4s;opacity:1}
+#hero.art-portrait #hero-photo{left:30%;background-position:center 25%;background-size:contain}
+#hero.has-art #hero-photo::after{background:linear-gradient(90deg,#050814dc,transparent 78%),linear-gradient(180deg,#030816ed,rgba(6,10,24,.38) 30%,transparent 58%,#050818ab)}
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#060c1bd4,transparent 39%,transparent 65%,#050916cc);z-index:1}
+#hero-art{right:12%;width:30vw;filter:drop-shadow(0 12px 64px #0008)}
+.top-bar{position:absolute;left:var(--edge);right:var(--edge);top:4.3vh;align-items:center;padding:0}
+.brand{display:flex;flex-direction:row;gap:2.6vw;align-items:baseline}
+#greeting,#games-link{font:500 1.96vw/1.25 "Segoe UI",sans-serif;letter-spacing:-.04em;text-transform:none;color:white}
+#games-link{color:#e3e8f5a6;background:none;cursor:pointer;border:none;padding:0;font-weight:300}
+#games-link:hover{color:white}
+.clock-row{position:fixed;right:var(--edge);top:4.5vh;gap:1.3vw}
+#clock{font-size:1.74vw;font-weight:350;order:2}
+#date{display:none}
+.top-actions{margin-right:8.2vw;gap:1.1vw}
+.top-actions button{background:none;border:none;width:2.4vw;height:2.4vw;font-size:1.45vw}
+#dock-wrap{position:absolute;top:11.9vh;width:100vw;background:transparent;padding:0;overflow:visible;z-index:6;pointer-events:none}
+.rail{padding:.65vw var(--edge);gap:.82vw;align-items:flex-start;pointer-events:auto}
+.card-cell{position:relative;width:var(--size);min-width:0}
+.card{width:var(--size);height:var(--size);border-radius:19%;border:1px solid #fff3;box-shadow:0 8px 20px #0005;background:linear-gradient(135deg,color-mix(in srgb,var(--tile-color) 30%,#1f293a),#0c1120);transform-origin:top center}
+.card::before{display:none}
+.card .logo{width:76%;height:76%;object-fit:contain;filter:none}
+.card-cell.is-focused .card{transform:scale(1.14);box-shadow:0 0 0 .14vw #101727,0 0 0 .28vw #f8fcff,0 0 2vw #91c2ff77;z-index:5}
+.card-cell.is-focused{margin-right:.65vw;margin-left:.4vw}
+.card-name{display:none}
+.card-cell.is-focused .card-name{display:block;position:absolute;left:0;top:118%;margin:.3vw 0;color:#fff;font-size:1.14vw;font-weight:400;white-space:nowrap;text-shadow:0 2px 8px #000}
+.tabs{position:absolute;top:-6.35vh;left:32vw;padding:0;gap:.7vw;pointer-events:auto}
+.tab{font-size:1vw;padding:.35vw .9vw;color:#dce7fac2;font-weight:400;border:1px solid transparent;background:transparent}
+.tab.is-active{color:white;background:#ffffff1c;border-color:#ffffff24}
+.tab.is-focused{background:white;color:#111827;box-shadow:0 0 18px #badbff59}
+#row-label,#hero-logo{display:none!important}
+#hero-info{position:absolute;bottom:16vh;left:var(--edge);padding:0;max-width:53vw}
+#hero-title{font-size:5.55vw;font-weight:600;line-height:1.14;letter-spacing:-.055em;margin:0}
+#hero-desc{margin:1.4vh 0 4vh;font-size:1.42vw;font-weight:350;color:#fff;line-height:1.4}
+#hero-open{border:1px solid #ffffff4d;background:#f6f8ff;color:#111827;padding:.95vw 4.4vw;font:600 1.22vw "Segoe UI",sans-serif;box-shadow:0 6px 25px #0004;border-radius:10vw}
+#hero-open:hover{background:white;transform:scale(1.03)}
+#hero-open .play{font-size:.98vw}
+.hints{position:fixed;bottom:4.3vh;left:var(--edge);padding:0;justify-content:flex-start;gap:1.9vw;font-size:1.06vw;color:#e5eaf4}
+.hints b{display:inline-grid;place-items:center;min-width:1.6vw;height:1.6vw;font-size:1vw;padding:0 .32vw;border:1px solid #fff8;border-radius:1vw;background:#10162566;color:#fff;margin-right:.3vw}
+#settings{z-index:99}
+.settings-panel :is(button,input):focus,.settings-panel .switch:focus-within .slider{outline:3px solid white;outline-offset:4px;box-shadow:0 0 20px #148fff88}
+.settings-panel .set-group:has(#shutdown-opts){display:none}
+.card-cell[data-app=max] .card{background:linear-gradient(145deg,#32226f,#061021)}
+.card-cell[data-app=max] img{display:none}
+.card-cell[data-app=max] .card::after{content:"HBO Max";font-size:min(1.28vw,2.3vh);font-weight:800;letter-spacing:-.06em;color:white}
+
+#service-bar{display:none!important;height:0!important}

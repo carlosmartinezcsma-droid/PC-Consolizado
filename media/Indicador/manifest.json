@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Sala · Resolución de vídeo",
+  "version": "1.1.0",
+  "description": "Mando, resolución de vídeo y filtrado local de publicidad en Crunchyroll.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.crunchyroll.com/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "meter.js",
+        "vista.js"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "relay.js"
+  },
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "crunchy_ads",
+        "enabled": true,
+        "path": "ads.json"
+      }
+    ]
+  }
+}

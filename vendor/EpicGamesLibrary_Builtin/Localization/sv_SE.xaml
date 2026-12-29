@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="LOCEpicSettingsImportInstalledLabel">Importera installerade spel</sys:String>
+  <sys:String x:Key="LOCEpicSettingsImportUninstalledLabel">Importera ej installerade spel</sys:String>
+  <sys:String x:Key="LOCEpicSettingsConnectAccount">Anslut konto</sys:String>
+  <sys:String x:Key="LOCEpicLoginChecking">Kontrollerar autentiseringsstatus…</sys:String>
+  <sys:String x:Key="LOCEpicLoggedIn">Användaren är autentiserad</sys:String>
+  <sys:String x:Key="LOCEpicNotLoggedIn">Kräver autentisering</sys:String>
+  <sys:String x:Key="LOCEpicNotLoggedInError">Det gick inte att autentisera användaren.</sys:String>
+  <sys:String x:Key="LOCEpicAuthenticateLabel">Autentisera</sys:String>
+  <sys:String x:Key="LOCEpicAuthenticateAlternativeLabel">Alternativ autentisering</sys:String>
+  <sys:String x:Key="LOCEpicSettingsStartGameDirectly">Starta spel direkt utan att köra officiell klient</sys:String>
+  <sys:String x:Key="LOCEpicTroubleShootingAccountLink">Felsökning gällande synkronisering av konto</sys:String>
+  <sys:String x:Key="LOCEpicTroubleShootingIssues">Felsökning av problem</sys:String>
+  <sys:String x:Key="LOCEpicSettingsImportLibraryLabel">Importera alla spel</sys:String>
+  <sys:String x:Key="LOCEpicPrivateAccount">Privat konto</sys:String>
+  <sys:String x:Key="LOCEpicPublicAccount">Offentligt konto</sys:String>
+  <sys:String x:Key="LOCEpicAPIKey">API Nyckel</sys:String>
+  <sys:String x:Key="LOCEpicStartUsingClient">Börja använda {0} klient</sys:String>
+  <sys:String x:Key="LOCEpicImportPlaytime">Importera speltid</sys:String>
+  <sys:String x:Key="LOCEpicAccountID">Konto ID</sys:String>
+  <sys:String x:Key="LOCEpicGetAccountID">Hämta konto ID</sys:String>
+  <sys:String x:Key="LOCEpicMetadataLanguageLabel">Metadata-språk:</sys:String>
+  <sys:String x:Key="LOCEpicImportGameExtras">Importera även icke-spel extramaterial</sys:String>
+  <sys:String x:Key="LOCEpicImportGameExtrasTooltip">Importera saker som ljudspår, konstverk, guider som separata poster</sys:String>
+  <!--Epic-->
+  <sys:String x:Key="LOCEpicImportEAGames">Importera EA App-spel</sys:String>
+  <sys:String x:Key="LOCEpicImportUbisoftGames">Importera Ubisoft spel</sys:String>
+  <sys:String x:Key="LOCEpicAlternativeAuthInstructions" xml:space="preserve">1. Logga in i Epic webbutik i din standardwebbläsare
+2. Navigera till autentiseringskodsida genom att klicka på OK på denna dialogruta
+3. Infoga "autentiseringsKod" värdet på nästa dialogruta</sys:String>
+  <sys:String x:Key="LOCEpicAuthCodeInputMessage" xml:space="preserve">Infoga "autentiseringsKod" värdet</sys:String>
+</ResourceDictionary>

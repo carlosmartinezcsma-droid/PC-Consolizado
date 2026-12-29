@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="LOCIGDBSettingsImportInstalledLabel">Importera installerade spel</sys:String>
+  <sys:String x:Key="LOCIGDBSettingsImportUninstalledLabel">Importera ej installerade spel</sys:String>
+  <sys:String x:Key="LOCIGDBSettingsConnectAccount">Anslut konto</sys:String>
+  <sys:String x:Key="LOCIGDBLoginChecking">Kontrollerar autentiseringsstatus…</sys:String>
+  <sys:String x:Key="LOCIGDBLoggedIn">Användaren är autentiserad</sys:String>
+  <sys:String x:Key="LOCIGDBNotLoggedIn">Kräver autentisering</sys:String>
+  <sys:String x:Key="LOCIGDBNotLoggedInError">Det gick inte att autentisera användaren.</sys:String>
+  <sys:String x:Key="LOCIGDBAuthenticateLabel">Autentisera</sys:String>
+  <sys:String x:Key="LOCIGDBAuthenticateAlternativeLabel">Alternativ autentisering</sys:String>
+  <sys:String x:Key="LOCIGDBSettingsStartGameDirectly">Starta spel direkt utan att köra officiell klient</sys:String>
+  <sys:String x:Key="LOCIGDBTroubleShootingAccountLink">Felsökning gällande synkronisering av konto</sys:String>
+  <sys:String x:Key="LOCIGDBTroubleShootingIssues">Felsökning av problem</sys:String>
+  <sys:String x:Key="LOCIGDBSettingsImportLibraryLabel">Importera alla spel</sys:String>
+  <sys:String x:Key="LOCIGDBPrivateAccount">Privat konto</sys:String>
+  <sys:String x:Key="LOCIGDBPublicAccount">Offentligt konto</sys:String>
+  <sys:String x:Key="LOCIGDBAPIKey">API Nyckel</sys:String>
+  <sys:String x:Key="LOCIGDBStartUsingClient">Börja använda {0} klient</sys:String>
+  <sys:String x:Key="LOCIGDBImportPlaytime">Importera speltid</sys:String>
+  <sys:String x:Key="LOCIGDBAccountID">Konto ID</sys:String>
+  <sys:String x:Key="LOCIGDBGetAccountID">Hämta konto ID</sys:String>
+  <sys:String x:Key="LOCIGDBMetadataLanguageLabel">Metadata-språk:</sys:String>
+  <sys:String x:Key="LOCIGDBImportGameExtras">Importera även icke-spel extramaterial</sys:String>
+  <sys:String x:Key="LOCIGDBImportGameExtrasTooltip">Importera saker som ljudspår, konstverk, guider som separata poster</sys:String>
+  <!--IGDB-->
+  <sys:String x:Key="LOCIgdbUseScreenshotIfNecessary">Använd skärmdumpar om illustrationer inte är tillgängliga</sys:String>
+  <sys:String x:Key="LOCIgdbMultipleArtworkOptionsTitle">Om flera bilder är tillgängliga använd då:</sys:String>
+  <sys:String x:Key="LOCIgdbSelectBackgroundTitle">Välj bakgrundsbild för {0}</sys:String>
+  <sys:String x:Key="LOCIgdbCoverAsIcon">Ersätt beskuren omslagsbild för ikonen</sys:String>
+</ResourceDictionary>

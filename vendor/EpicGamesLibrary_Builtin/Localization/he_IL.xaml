@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="LOCEpicSettingsImportInstalledLabel">ייבא משחקים שהותקנו</sys:String>
+  <sys:String x:Key="LOCEpicSettingsImportUninstalledLabel">יבא משחקים שלא הותקנו</sys:String>
+  <sys:String x:Key="LOCEpicSettingsConnectAccount">חבר חשבון</sys:String>
+  <sys:String x:Key="LOCEpicLoginChecking">בודק מצב אימות…</sys:String>
+  <sys:String x:Key="LOCEpicLoggedIn">המשתמש מאומת</sys:String>
+  <sys:String x:Key="LOCEpicNotLoggedIn">מחייב אימות</sys:String>
+  <sys:String x:Key="LOCEpicNotLoggedInError">נכשל באימות משתמש.</sys:String>
+  <sys:String x:Key="LOCEpicAuthenticateLabel">אימות</sys:String>
+  <sys:String x:Key="LOCEpicAuthenticateAlternativeLabel">הזדהות חלופית</sys:String>
+  <sys:String x:Key="LOCEpicSettingsStartGameDirectly">הפעל את המשחקים בלי להריץ את הקליינט המקורי שלהם</sys:String>
+  <sys:String x:Key="LOCEpicTroubleShootingAccountLink">טיפול בתקלות סנכרון חשבון</sys:String>
+  <sys:String x:Key="LOCEpicTroubleShootingIssues">פתרון בעיות</sys:String>
+  <sys:String x:Key="LOCEpicSettingsImportLibraryLabel">יבא את כל המשחקים</sys:String>
+  <sys:String x:Key="LOCEpicPrivateAccount">חשבון פרטי</sys:String>
+  <sys:String x:Key="LOCEpicPublicAccount">חשבון ציבורי</sys:String>
+  <sys:String x:Key="LOCEpicAPIKey">מפתח API</sys:String>
+  <sys:String x:Key="LOCEpicStartUsingClient">התחל להשתמש בלקוח {0}</sys:String>
+  <sys:String x:Key="LOCEpicImportPlaytime">יבא זמן משחק</sys:String>
+  <sys:String x:Key="LOCEpicAccountID">מזהה משתמש</sys:String>
+  <sys:String x:Key="LOCEpicGetAccountID">השג מזהה חשבון</sys:String>
+  <sys:String x:Key="LOCEpicMetadataLanguageLabel">שפת מטא-נתונים:</sys:String>
+  <sys:String x:Key="LOCEpicImportGameExtras">יבא גם תוספים למשחקים זרים שהוספו ל-Steam</sys:String>
+  <sys:String x:Key="LOCEpicImportGameExtrasTooltip">יבא דברים כגון מנגינות משחק, אומנות, ומדריכים בתור ערכים נפרדים</sys:String>
+  <!--Epic-->
+  <sys:String x:Key="LOCEpicImportEAGames">ייבוא משחקי EA</sys:String>
+  <sys:String x:Key="LOCEpicImportUbisoftGames">ייבוא משחקי Ubisoft</sys:String>
+  <sys:String x:Key="LOCEpicAlternativeAuthInstructions" xml:space="preserve">1. יש להתחבר ל-Epic Store בדפדפן ברירת המחדל
+2. להגיע לעמוד קוד ההזדהות על ידי לחיצה על "OK"
+3. להקליד את הערך של  "authorizationCode" במסך הבא</sys:String>
+  <sys:String x:Key="LOCEpicAuthCodeInputMessage" xml:space="preserve">הכנס את הערך של  "authorizationCode"</sys:String>
+</ResourceDictionary>

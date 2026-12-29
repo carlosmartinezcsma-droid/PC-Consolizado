@@ -1,0 +1,17 @@
+/runtime/
+/build/
+/dist/
+/vendor/*.7z
+/vendor/*.zip
+*.log
+*.db
+*.pdb
+*.bak
+*.user
+*.csv
+.env*
+**/Perfil/
+**/ExtensionsData/
+**/User Data/
+**/library/
+
