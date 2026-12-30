@@ -6,62 +6,149 @@ using System.Diagnostics;
 using System.Windows.Forms;
 using System.Drawing;
 using System.Threading.Tasks;
+using System.Linq;
+
 class Setup:Form{
- readonly string dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","SalaPC-0.1.1");
- Label status=new Label{Left=32,Top=104,Width=492,Height=75,ForeColor=Color.LightSteelBlue};
- Button go=new Button{Left=32,Top=199,Height=46,Width=205,Text="Instalar y abrir",FlatStyle=FlatStyle.Flat,BackColor=Color.RoyalBlue};
- ProgressBar bar=new ProgressBar{Left=32,Top=180,Width=477,Height=5};
- Setup(){
-  Text="Sala PC  ·  0.1.1";ClientSize=new Size(548,278);StartPosition=FormStartPosition.CenterScreen;
-  FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;BackColor=Color.FromArgb(10,22,43);ForeColor=Color.White;Font=new Font("Segoe UI",11);
-  Controls.Add(new Label{Left=30,Top=21,Width=480,Height=56,Text="Sala PC",Font=new Font("Segoe UI",27,FontStyle.Bold)});
-  Controls.Add(new Label{Left=32,Top=76,Width=477,Height=26,Text="Juegos, aplicaciones y multimedia con mando"});
-  status.Text="Instalación para este usuario · 1 GB libre\n"+dir+"\nSe creará un acceso en el escritorio.";
-  Controls.AddRange(new Control[]{status,bar,go});AcceptButton=go;
-  go.Click+=async (s,e)=>{
-   go.Enabled=false;ControlBox=false;
-   try{
-    if(!File.Exists(Path.Combine(dir,"SalaPC.exe"))){
-     status.Text="Preparando Playnite y Multimedia…";
-     var progress=new Progress<int>(i=>bar.Value=i);
-     await Task.Run(()=>Extract(dir,progress));
-    }
-    string exe=Path.Combine(dir,"SalaPC.exe");
-    string desktop=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-    string shortcut=Path.Combine(desktop,"Sala PC 0.1.1.lnk");
-    if(Directory.Exists(desktop)&&!File.Exists(shortcut)){
-     try{
-      dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-      dynamic link=shell.CreateShortcut(shortcut);
-      link.TargetPath=exe;link.WorkingDirectory=dir;link.Save();
-     }catch{MessageBox.Show("Instalado sin acceso directo. Abre "+exe);}
-    }
-    Process.Start(new ProcessStartInfo(exe){WorkingDirectory=dir});Close();
-   }catch(Exception ex){MessageBox.Show(ex.Message,"Sala PC");ControlBox=true;go.Enabled=true;}
-  };
-  if(File.Exists(Path.Combine(dir,"SalaPC.exe"))){go.Text="Abrir Sala PC";status.Text="Ya tienes Sala PC instalada en\n"+dir;}
- }
- static void Extract(string to,IProgress<int> progress){
-  if(Directory.Exists(to))throw new IOException("La carpeta ya existe. No se sobrescribirán tus archivos.\n"+to);
-  var root=Path.GetFullPath(to+".tmp-"+Guid.NewGuid().ToString("N"))+Path.DirectorySeparatorChar;
-  Directory.CreateDirectory(root);
-  using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Sala.zip"))
-  using(var zip=new ZipArchive(stream,ZipArchiveMode.Read)){
-   int n=0,last=-1;
-   foreach(var entry in zip.Entries){
-    var file=Path.GetFullPath(Path.Combine(root,entry.FullName));
-    if(!file.StartsWith(root,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
-    Directory.CreateDirectory(Path.GetDirectoryName(file));
-    if(entry.Name.Length>0)entry.ExtractToFile(file);
-    int now=100*(++n)/zip.Entries.Count;
-    if(progress!=null&&last!=now){progress.Report(now);last=now;}
-   }
+ static readonly string Programs=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs");
+ static readonly string DefaultDir=Path.Combine(Programs,"PCConsolizado");
+ string dir=DefaultDir;
+ Label pathLabel,detail,summary;
+ CheckBox startup,automatic,any;
+ Button go,browse;
+ ProgressBar bar;
+ bool working;
+ static string Pick(string parent){
+  foreach(var name in new[]{"PCConsolizado","SalaPC-0.1.1","SalaPC"}){
+   var path=Path.Combine(parent,name);
+   if(Deploy.IsInstall(path))return path;
   }
-  if(!File.Exists(Path.Combine(root,"SalaPC.exe")))throw new InvalidDataException();
-  Directory.Move(root.TrimEnd('\\'),to);
+  return Path.Combine(parent,"PCConsolizado");
+ }
+ Label Line(string s,int y,int h,int size=10,bool bold=false){
+  var t=new Label{Left=28,Top=y,Width=586,Height=h,AutoEllipsis=true,Text=s,Font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular),ForeColor=bold?Color.White:Color.FromArgb(197,219,244)};
+  Controls.Add(t);return t;
+ }
+ Button Btn(string text,int x,int y,int w,Action action){
+  var b=new Button{Left=x,Top=y,Width=w,Height=37,Text=text,FlatStyle=FlatStyle.Flat,BackColor=Color.FromArgb(31,62,96),ForeColor=Color.White,Cursor=Cursors.Hand};
+  b.FlatAppearance.BorderSize=0; b.Click+=delegate{try{if(!working)action();}catch(Exception ex){MessageBox.Show(ex.Message,Text);}};
+  Controls.Add(b);return b;
+ }
+ CheckBox Option(string text,int y){
+  var b=new CheckBox{Text=text,Left=30,Top=y,Width=576,Height=29};Controls.Add(b);return b;
+ }
+ Setup(){
+  Text="PC Consolizado  ·  "+Release.Current;AutoScaleMode=AutoScaleMode.Dpi;
+  Font=new Font("Segoe UI",10);ClientSize=new Size(642,568);
+  StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
+  BackColor=Color.FromArgb(9,22,43);ForeColor=Color.White;
+  Line("PC Consolizado",18,49,24,true);
+  summary=Line("",76,25,11,true);
+  pathLabel=Line("",106,47);pathLabel.Width=437;
+  browse=Btn("Elegir carpeta",477,102,134,()=>{using(var d=new FolderBrowserDialog{Description="Elige una instalación de Sala PC o una carpeta vacía",SelectedPath=Directory.Exists(dir)?dir:Programs})if(d.ShowDialog()==DialogResult.OK){dir=d.SelectedPath;RefreshPath();}});
+  automatic=Option("Descargar actualizaciones firmadas y aplicarlas al volver a abrir",158);
+  Line("Inicio de Windows",209,28,12,true);
+  Line(Xbox.Info(),243,44);
+  Btn("Ajustes de Xbox",29,290,168,Xbox.Settings);
+  Btn("Guía de AnyFSE",207,290,174,Guide);
+  Btn("Ver estado",391,290,145,()=>MessageBox.Show(Xbox.Info(),Text));
+  startup=Option("Abrir PC Consolizado al iniciar sesión en el escritorio de Windows",337);
+  any=Option("Configurar AnyFSE al terminar (opcional, requiere modo Xbox compatible)",368);
+  any.CheckedChanged+=delegate{if(any.Checked)startup.Checked=false;};
+  startup.CheckedChanged+=delegate{if(startup.Checked)any.Checked=false;};
+  detail=Line("",410,52);
+  bar=new ProgressBar{Left=30,Top=475,Width=580,Height=5};Controls.Add(bar);
+  go=Btn("Instalar y abrir",29,496,245,Install);go.BackColor=Color.FromArgb(25,97,191);
+  Btn("Cancelar",478,496,132,Close);
+  dir=Pick(Programs);RefreshPath();
+  FormClosing+=delegate(object sender,FormClosingEventArgs e){if(working)e.Cancel=true;};
+ }
+ void RefreshPath(){
+  bool existing=Deploy.IsInstall(dir);
+  bool current=existing&&Deploy.Installed(dir)>=Release.Current;
+  summary.Text=!existing?"Nueva instalación para tu usuario":current?"Ya está instalado. Se conservan los archivos.":"Actualizar sin borrar biblioteca, perfiles ni ajustes";
+  pathLabel.Text=dir;
+  automatic.Checked=!File.Exists(Path.Combine(dir,"sin-actualizaciones.txt"));automatic.Enabled=!current;
+  startup.Checked=any.Checked=false;
+  startup.Visible=any.Visible=startup.Enabled=any.Enabled=!current&&!Xbox.Unknown&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists;
+  detail.Top=startup.Enabled?408:348;detail.Height=startup.Enabled?58:90;
+  detail.Text=startup.Enabled?"Opcional. Usa Ajustes de Xbox para activar el modo Xbox si Windows lo ofrece. El inicio en el escritorio es una alternativa independiente.":"Se conservará el inicio actual. PC Consolizado no modificará Windows ni AnyFSE. Si quieres usarlo como inicio de Xbox, consulta la guía de AnyFSE.";
+  go.Text=current?"Abrir PC Consolizado":existing?"Actualizar y abrir":"Instalar y abrir";
+ }
+ void Guide(){
+  string exe=Path.Combine(dir,"PC Consolizado.exe");if(!File.Exists(exe))exe=Path.Combine(dir,"SalaPC.exe");
+  if(!File.Exists(exe)){MessageBox.Show("Primero instala PC Consolizado. Después abre de nuevo el instalador y elige Guía de AnyFSE.",Text);return;}
+  Xbox.Read();
+  string guide="En los ajustes de AnyFSE elige un ejecutable personalizado y selecciona:\n\n"+exe+"\n\nArgumento opcional: --anyfse\n\nEn Configuración > Juegos > Modo Xbox elige AnyFSE como inicio y activa la entrada al iniciar sesión si Windows la ofrece. Si no aparece, no se puede garantizar este modo. No se cambiarán tus ajustes automáticamente.\n\n";
+  if(Xbox.Configured||Xbox.Any){MessageBox.Show(guide+"Se detectó una configuración previa. Puedes comprobarla desde Inicio > AnyFSE.",Text);return;}
+  if(MessageBox.Show(guide+"¿Abrir AnyFSE en Microsoft Store?",Text,MessageBoxButtons.YesNo)==DialogResult.Yes)Xbox.OpenAny();
+ }
+ static void Shortcut(string folder,string dir,string args){
+  if(!Directory.Exists(folder))return;
+  string path=Path.Combine(folder,"PC Consolizado.lnk");
+  if(File.Exists(path))return;
+  dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+  dynamic link=shell.CreateShortcut(path);link.TargetPath=Path.Combine(dir,"PC Consolizado.exe");
+  link.WorkingDirectory=dir;link.Arguments=args;link.Save();
+ }
+ async void Install(){
+  working=true;go.Enabled=browse.Enabled=automatic.Enabled=startup.Enabled=any.Enabled=false;
+  try{
+   bool existing=Deploy.IsInstall(dir);
+   bool current=existing&&Deploy.Installed(dir)>=Release.Current;
+   if(!current){
+    bool auto=automatic.Checked;
+    summary.Text=existing?"Actualizando la aplicación…":"Instalando…";
+    var report=new Progress<int>(i=>bar.Value=i);
+    await Task.Run(()=>InstallAt(dir,report,auto));
+    if(dir.StartsWith(Programs+"\\",StringComparison.OrdinalIgnoreCase)||!existing)Shortcut(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),dir,"");
+    Xbox.Read();
+    if(startup.Checked&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists&&!Xbox.Unknown)Shortcut(Environment.GetFolderPath(Environment.SpecialFolder.Startup),dir,"--inicio");
+   }
+   if(any.Checked&&!current){Guide();working=false;Close();return;}
+   Process.Start(new ProcessStartInfo(Path.Combine(dir,"SalaPC.exe")){WorkingDirectory=dir});working=false;Close();
+  }catch(Exception ex){working=false;MessageBox.Show(ex.GetBaseException().Message,Text);go.Enabled=browse.Enabled=true;RefreshPath();}
+ }
+ internal static void InstallAt(string dir,IProgress<int> report,bool auto){
+  using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Sala.zip")){
+   if(Deploy.IsInstall(dir)){
+    using(Deploy.Lock(dir)){
+     Deploy.Recover(dir);
+     if(Deploy.Installed(dir)>=Release.Current)return;
+     Deploy.Apply(stream,dir,Release.Current,true,report);
+    }
+   }else{
+    if(Directory.Exists(dir)&&Directory.EnumerateFileSystemEntries(dir).Any())throw new IOException("Elige una carpeta vacía o una instalación reconocida.");
+    var root=Path.GetFullPath(dir)+".tmp-"+Guid.NewGuid().ToString("N");
+    Directory.CreateDirectory(root);
+    try{
+     using(var zip=new ZipArchive(stream,ZipArchiveMode.Read,true)){
+      int n=0;
+      foreach(var entry in zip.Entries){
+       if(entry.Name.Length==0)continue;
+       string file=Deploy.Safe(root,entry.FullName);
+       Directory.CreateDirectory(Path.GetDirectoryName(file));entry.ExtractToFile(file);
+       if(report!=null&&++n%14==0)report.Report(n*100/zip.Entries.Count);
+      }
+     }
+     if(!Deploy.IsInstall(root)||Deploy.Installed(root)!=Release.Current)throw new InvalidDataException();
+     if(!Directory.Exists(dir))Directory.Move(root,dir);
+     else{
+      if(Directory.EnumerateFileSystemEntries(dir).Any())throw new IOException("La carpeta dejó de estar vacía.");
+      foreach(var folder in Directory.GetDirectories(root))Directory.Move(folder,Path.Combine(dir,Path.GetFileName(folder)));
+      foreach(var file in Directory.GetFiles(root).OrderBy(x=>Path.GetFileName(x)=="SalaPC.exe"?1:0))File.Move(file,Path.Combine(dir,Path.GetFileName(file)));
+     }
+    }finally{Deploy.Clear(root);}
+   }
+   var flag=Deploy.Safe(dir,"sin-actualizaciones.txt");
+   if(!auto&&!File.Exists(flag))File.WriteAllText(flag,"Elimina este archivo para reactivar las actualizaciones.");
+   else if(auto&&File.Exists(flag))File.Delete(flag);
+  }
  }
  [STAThread] static int Main(string[] args){
-  if(args.Length==2&&args[0]=="--extract"){try{Extract(args[1],null);return 0;}catch{return 1;}}
+  if(args.Length==2&&args[0]=="--extract"){
+   if(Directory.Exists(args[1]))return 2;
+   try{InstallAt(args[1],null,true);return 0;}catch{return 1;}
+  }
   Application.EnableVisualStyles();Application.Run(new Setup());return 0;
  }
 }

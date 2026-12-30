@@ -1,20 +1,18 @@
 using System;
 using System.IO;
-using System.Diagnostics;
+using System.Reflection;
 using System.Windows.Forms;
-class Start{
- [STAThread]static void Main(string[] args){
+class Start {
+ [STAThread] static int Main(string[] args){
+  var root=AppDomain.CurrentDomain.BaseDirectory;
   try{
-   var dir=AppDomain.CurrentDomain.BaseDirectory;
-   bool media=args.Length>0&&args[0]=="--media";
-   if(!media&&(Process.GetProcessesByName("Playnite.FullscreenApp").Length>0||Process.GetProcessesByName("Playnite.DesktopApp").Length>0)){
-    if(MessageBox.Show("Playnite ya está abierto. Ciérralo para entrar a Sala PC.\n\n¿Quieres abrir solo Multimedia?","Sala PC",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
-    media=true;
-   }
-   if(media)dir=Path.Combine(dir,"Multimedia");
-   var app=Path.Combine(dir,media?"CouchSala.exe":"Playnite.FullscreenApp.exe");
-   if(!File.Exists(app))throw new Exception("Extrae todo el ZIP antes de abrir Sala PC.");
-   Process.Start(new ProcessStartInfo(app){WorkingDirectory=dir});
-  }catch(Exception e){MessageBox.Show(e.Message,"Sala PC");}
+   if(Directory.Exists(Path.Combine(root,".pc-transaction")))using(Deploy.Lock(root))Deploy.Recover(root);
+   // Cargar desde memoria permite renovar el motor sin dejar bloqueada su DLL.
+   var engine=Assembly.Load(File.ReadAllBytes(Path.Combine(root,"Consola.dll"))).GetType("ConsoleEngine");
+   return (int)engine.GetMethod("Run").Invoke(null,new object[]{args});
+  }catch(Exception error){
+   if(Array.IndexOf(args,"--buscar")<0)MessageBox.Show(error.GetBaseException().Message+"\nCierra otras instancias y vuelve a abrir PC Consolizado.","PC Consolizado");
+   return 1;
+  }
  }
 }

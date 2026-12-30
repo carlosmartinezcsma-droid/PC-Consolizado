@@ -27,7 +27,7 @@ Push-Location $dst
 try{& .\Seed.exe;if($LASTEXITCODE){throw 'No se pudo generar el menú'}}finally{Pop-Location}
 Move-Item "$dst\Seed.exe" "build\Seed.exe" -Force
 
-Compile-Sala /target:winexe "/out:$dst\SalaPC.exe" /r:System.Windows.Forms.dll setup\Start.cs
+. .\Launcher.ps1
 
 . .\Icons.ps1
 . .\Package.ps1

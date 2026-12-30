@@ -1,21 +1,28 @@
-# Sala PC
+# PC Consolizado · 0.2.0
 
-Una interfaz en español para usar un PC Windows desde el sofá con un mando Xbox o compatible XInput. Incluye Playnite 10.68 independiente, el tema Sala basado en PS5ish, AppHub, LogrosPC y Sala Multimedia con navegador web. Funciona en equipos de escritorio y portátiles sin activar el modo Xbox ni instalar AnyFSE. Versión preliminar 0.1.1 para Windows 10/11 x64. Pruebas realizadas en Windows 11 en un equipo.
+Windows 10/11 x64 con .NET Framework 4.8. Cierra Playnite y Multimedia antes de instalar. Necesitas 1 GB para la instalación más espacio para carátulas. Reserva 2 GB adicionales para actualizar.
 
-## Descargar para Windows x64
+## Primer uso y actualización de Sala PC
 
-[**Instalador .exe**](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SalaPC-0.1.1-Setup.exe) · [**Portable .zip**](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SalaPC-0.1.1-Portable.zip) · [Sumas SHA-256](https://github.com/carlosmartinezcsma-droid/SalaPC/releases/download/v0.1.1/SHA256SUMS.txt)
+- Instalador nuevo. Abre PC Consolizado desde el escritorio. La carpeta predeterminada es %LOCALAPPDATA%\Programs\PCConsolizado.
+- Si tienes Sala PC 0.1.0 o 0.1.1, ejecuta el instalador una vez. Comprueba que aparece la carpeta que usas. Si tienes ambas, selecciona la que quieras actualizar desde «Elegir carpeta». No se combinan bibliotecas.
+- Portable nuevo. Extrae el ZIP completo y abre «PC Consolizado.exe». Para actualizar una versión portable antigua, utiliza el instalador y elige la carpeta que contiene SalaPC.exe. No sobrescribas una instalación con el ZIP.
+- Se mantienen las rutas de la biblioteca, los ajustes de Playnite y los perfiles de Multimedia. Las sesiones dependen del servicio y del usuario de Windows. Las páginas pueden pedir que vuelvas a identificarte.
+- Al iniciar desde PC Consolizado.exe o SalaPC.exe se comprueban las versiones publicadas en GitHub como máximo cada seis horas tras una consulta correcta. Si hay una versión nueva, se descarga en segundo plano y se verifica su firma y SHA-256. Se aplica antes de iniciar la siguiente vez, con Playnite y Multimedia cerrados. El primer inicio después de actualizar puede tardar.
+- Desmarca la opción al instalar para no actualizar automáticamente. También puedes crear un archivo vacío «sin-actualizaciones.txt» junto al ejecutable y eliminarlo para reactivar la función. Consulta «actualizaciones.log» en esa carpeta si falla una actualización. No se instala ningún servicio.
+- Los accesos directos a Playnite.FullscreenApp.exe y CouchSala.exe no pasan por el actualizador. Usa el lanzador de PC Consolizado.
+- Para desinstalar, cierra el programa y guarda los datos que necesites. Quita el acceso de inicio en Windows si lo creaste y cambia la aplicación de inicio de AnyFSE si lo configuraste. Elimina la carpeta del programa y su acceso de escritorio. No compartas una carpeta usada con sesiones personales.
 
-Cada descarga ocupa unos 366 MiB. Elige solo una. Para compilar el proyecto, consulta la [guía de compilación](https://github.com/carlosmartinezcsma-droid/SalaPC/blob/main/BUILD.md).
+## Modo Xbox opcional
 
-## Empezar
+El instalador comprueba lo que informa Windows y si hay un inicio configurado. No cambia el registro del modo Xbox. Abre Ajustes de Xbox para consultar la disponibilidad real. En equipos compatibles elige una aplicación de inicio y activa la entrada al iniciar sesión si Windows ofrece esa opción. El modo Xbox no es obligatorio.
 
-En **Releases** descarga uno de estos dos archivos. Los enlaces que GitHub llama «Source code» son para desarrolladores.
+AnyFSE permite elegir un ejecutable personalizado. Selecciona «PC Consolizado.exe» con el argumento --anyfse y sin privilegios de administrador. Si ya tienes AnyFSE, conservamos el inicio que elegiste. En equipos sin configurar se ofrece también abrir PC Consolizado en el escritorio al iniciar sesión. Es una alternativa independiente del modo Xbox.
 
-- **SalaPC-0.1.1-Setup.exe**. Pulsa **Instalar y abrir**. Instala en %LOCALAPPDATA%\Programs\SalaPC-0.1.1 y crea un acceso en el escritorio. No requiere permisos de administrador. El ejecutable no tiene firma comercial. Comprueba su SHA-256 con SHA256SUMS.txt.
-- **SalaPC-0.1.1-Portable.zip**. Extrae todo en una ruta corta con permisos de escritura, por ejemplo D:\SalaPC. Abre **SalaPC.exe**. No ejecutes desde el ZIP. No compartas la carpeta una vez usada, pues contendrá datos de sesión.
+## Información y soporte
 
-Reserva 1 GB más espacio para carátulas. Requiere Windows actualizado con .NET Framework 4.8 y los componentes multimedia de Windows. Cierra otras instancias de Playnite antes de abrir el menú completo. Si ya tienes Playnite, se conservará su instalación. En el primer arranque espera a que termine la importación. Si no hay juegos, entra en Multimedia o Apps. Para desinstalar, cierra Sala, guarda tu biblioteca si la quieres conservar y elimina su carpeta y el acceso directo. Cada versión se instala en su propia carpeta. Si ya usabas la 0.1.0, abre el nuevo acceso Sala PC 0.1.1. No se migran datos de la versión anterior.
+https://github.com/carlosmartinezcsma-droid/PC-Consolizado
+
 
 ## Controles
 
@@ -25,7 +32,7 @@ Reserva 1 GB más espacio para carátulas. Requiere Windows actualizado con .NET
 
 ## Qué detecta
 
-Se buscan juegos instalados mediante las integraciones de Steam, Epic y Xbox. La comprobación periódica se programa cada 60 segundos en el menú y se pausa durante partidas detectadas. Los logros dependen de datos locales compatibles de Steam y Dusklight. Se generan imágenes con iniciales si faltan carátulas. AppHub examina accesos y aplicaciones instaladas. También se buscan Eden, Dusklight y Fritchii en carpetas reconocibles en la raíz de discos fijos. No se incluyen juegos, ROM, emuladores, tiendas, cuentas, música de fondo, AnyFSE, cambios de Windows ni Android. Las bibliotecas completas pueden requerir configurar cada integración en Playnite de escritorio.
+Se buscan juegos instalados mediante las integraciones de Steam, Epic y Xbox. La comprobación periódica se programa cada 60 segundos en el menú y se pausa durante partidas detectadas. Los logros dependen de datos locales compatibles de Steam y Dusklight. Se generan imágenes con iniciales si faltan carátulas. AppHub examina accesos y aplicaciones instaladas. También se buscan Eden, Dusklight y Fritchii en carpetas reconocibles en la raíz de discos fijos. No se incluyen juegos, ROM, emuladores, tiendas, cuentas, música de fondo, AnyFSE ni Android. Las bibliotecas completas pueden requerir configurar cada integración en Playnite de escritorio.
 
 ## Multimedia y privacidad
 
@@ -39,4 +46,5 @@ En Crunchyroll el control básico utiliza el auxiliar de Windows. Para integrar 
 - [PS5ish](https://github.com/davidkgriggs/PS5ish), David Griggs, adaptado para Sala. Ver licenses.
 - Couch Launcher de Sebastian, con modificaciones locales. Partes de [VacuumTube](https://github.com/shy1132/VacuumTube) según media/src/VacuumTube-LICENSE.txt. Electron y módulos con sus avisos originales.
 - Proyecto comunitario independiente. Las marcas y los logotipos pertenecen a sus titulares. No está afiliado con Sony ni con los proveedores de contenido.
+
 

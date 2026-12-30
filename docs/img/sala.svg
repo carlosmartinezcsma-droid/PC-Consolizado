@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 164" width="1100" height="164" role="img" aria-label="Sala PC. Juegos y multimedia para Windows">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 164" width="1100" height="164" role="img" aria-label="PC Consolizado. Juegos y multimedia para Windows">
 <defs>
  <linearGradient id="base" x2="1" y2=".18"><stop stop-color="#060d1b"/><stop offset=".63" stop-color="#102d5a"/><stop offset="1" stop-color="#134080"/></linearGradient>
  <linearGradient id="ice" x2="1" y2=".35"><stop stop-color="#93fcff"/><stop offset="1" stop-color="#53a7ff"/></linearGradient>
@@ -31,5 +31,5 @@
 <g transform="translate(48 38)" fill="none" stroke="url(#ice)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
 <path d="M36 12 H78 Q97 12 102 34 L111 70 C114 86 99 89 91 80 L73 62 H42 L24 80 C16 89 1 86 4 70 L13 34 Q18 12 36 12 Z"/>
 <path stroke="white" d="M25 37h20M35 27v20"/><circle cx="75" cy="42" r="5.4" fill="#fff" stroke="none"/><circle cx="87" cy="30" r="5.4" fill="#fff" stroke="none"/></g>
-<g font-family="Segoe UI,Arial,sans-serif"><text x="188" y="105" font-size="71" letter-spacing="-3" font-weight="700" fill="white">Sala <tspan fill="#83dbff">PC</tspan></text>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="188" y="105" font-size="61" letter-spacing="-3" font-weight="700" fill="white">PC <tspan fill="#83dbff">Consolizado</tspan></text>
 <g transform="translate(861 56)"><rect width="195" height="52" rx="26" fill="#081a36" stroke="#78d6fa" stroke-opacity=".65"/><text x="98" y="33" fill="#dcf6ff" font-size="19" text-anchor="middle" font-weight="600" letter-spacing="1.2">WINDOWS x64</text></g></g></svg>
