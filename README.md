@@ -5,12 +5,12 @@
 <p align="center">Abre un juego de Steam, consulta tus trofeos o pasa a YouTube con el mismo mando.<br>Un menú a pantalla completa en español para tu televisor o monitor.</p>
 
 <p align="center">
-  <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/PC-Consolizado-0.2.2-Setup.exe"><img src="docs/img/instalar.svg" width="38%" alt="Descargar instalador para Windows (.exe)"></a>
+  <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.3/PC-Consolizado-0.2.3-Setup.exe"><img src="docs/img/instalar.svg" width="38%" alt="Descargar instalador para Windows (.exe)"></a>
   &nbsp;
-  <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/PC-Consolizado-0.2.2-Portable.zip"><img src="docs/img/portable.svg" width="38%" alt="Descargar versión portable (.zip)"></a>
+  <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.3/PC-Consolizado-0.2.3-Portable.zip"><img src="docs/img/portable.svg" width="38%" alt="Descargar versión portable (.zip)"></a>
 </p>
 
-<p align="center"><a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/tag/v0.2.2">Versión 0.2.2</a> · 366 MiB por descarga · <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/SHA256SUMS.txt">Verificar SHA-256</a></p>
+<p align="center"><a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/tag/v0.2.3">Versión 0.2.3</a> · 366 MiB por descarga · <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.3/SHA256SUMS.txt">Verificar SHA-256</a></p>
 
 ![Pestaña Juegos de PC Consolizado con una fila de carátulas, fondo del juego seleccionado, botón Iniciar y progreso de trofeos](docs/img/juegos.jpg)
 
@@ -22,14 +22,14 @@
 
 | Elige una descarga | Cómo empezar |
 | --- | --- |
-| **[Instalador EXE](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/PC-Consolizado-0.2.2-Setup.exe)** · Recomendado | Pulsa **Instalar y abrir**. Después usa el acceso **PC Consolizado** del escritorio. El instalador añade Brave automáticamente si falta. |
-| **[Portable ZIP](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/PC-Consolizado-0.2.2-Portable.zip)** | Extrae **todo** el ZIP en una carpeta con permisos de escritura, por ejemplo `D:\PCConsolizado`. Abre **PC Consolizado.exe** desde esa carpeta. |
+| **[Instalador EXE](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.3/PC-Consolizado-0.2.3-Setup.exe)** · Recomendado | Pulsa **Instalar y abrir**. Después usa el acceso **PC Consolizado** del escritorio. El instalador añade Brave automáticamente si falta. |
+| **[Portable ZIP](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.3/PC-Consolizado-0.2.3-Portable.zip)** | Extrae **todo** el ZIP en una carpeta con permisos de escritura, por ejemplo `D:\PCConsolizado`. Abre **PC Consolizado.exe** desde esa carpeta. |
 
-Antes de empezar, cierra otras instancias de Playnite. Reserva **1 GB libre** más espacio para carátulas y Brave. Necesitas .NET Framework 4.8 y los componentes multimedia de Windows. El instalador aún no tiene firma digital comercial. Puedes comprobar su integridad con [las sumas de la versión](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/SHA256SUMS.txt).
+Antes de empezar, cierra otras instancias de Playnite. Reserva **1 GB libre** más espacio para carátulas y Brave. Necesitas .NET Framework 4.8 y los componentes multimedia de Windows. El instalador aún no tiene firma digital comercial. Puedes comprobar su integridad con [las sumas de la versión](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.3/SHA256SUMS.txt).
 
 La primera vez, deja que termine la importación de juegos y carátulas. Mientras tanto, entra en **Multimedia → Sala Multimedia** para explorar el resto del menú.
 
-> **¿Ya usas Sala PC 0.1.0 o 0.1.1?** Cierra Playnite y Multimedia y ejecuta el instalador de la 0.2.2 una última vez. Comprueba qué carpeta ha detectado. Si tienes dos instalaciones o usas el portable, pulsa **Elegir carpeta** y selecciona la que contiene tu `SalaPC.exe`. Pulsa **Actualizar y abrir**. No extraigas el ZIP encima de una biblioteca existente.
+> **¿Ya usas Sala PC 0.1.0 o 0.1.1?** Cierra Playnite y Multimedia y ejecuta el instalador de la 0.2.3 una última vez. Comprueba qué carpeta ha detectado. Si tienes dos instalaciones o usas el portable, pulsa **Elegir carpeta** y selecciona la que contiene tu `SalaPC.exe`. Pulsa **Actualizar y abrir**. No extraigas el ZIP encima de una biblioteca existente.
 
 ## Actualizaciones
 
@@ -92,6 +92,8 @@ Entra directamente a **YouTube**, **HBO Max**, **Crunchyroll** o **Navegador web
 
 **Calidad de vídeo.** PC Consolizado intenta seleccionar la mayor calidad disponible en reproductores compatibles. Pulsa **Vista** para consultar la resolución que detecta el reproductor. Un televisor 4K puede recibir vídeo a 720p o 1080p según el título, el plan, el navegador y el DRM.
 
+**Nuevo en 0.2.3.** La cruceta y el teclado también reciben las pulsaciones desde Brave. Mueve el stick derecho para apuntar y pulsa A para hacer clic. B sale del vídeo a pantalla completa. El teclado se oculta al cambiar de ventana. El aviso de cierre de varias pestañas se desactiva solo en el perfil de Sala. Esto también cierra las pestañas con cambios pendientes.
+
 **Navegador de Sala.** Usa exclusivamente [Brave](https://brave.com/download/) con un perfil separado. Al ejecutar el EXE, si Brave ya existe, se conserva tal como está. Si falta, se descarga el [instalador silencioso oficial x64](https://github.com/brave/brave-browser/releases/latest) y se verifica su firma en Windows antes de instalar. Necesitas conexión a Internet. Si falla la descarga, puedes usar Juegos y volver a ejecutar el EXE más tarde.
 
 El ZIP portable y las actualizaciones automáticas solo actualizan PC Consolizado. Si no tienes Brave, ejecuta el EXE de esta versión y elige tu carpeta de instalación. La primera vez que abras el navegador de Sala es posible que tengas que iniciar sesión en las páginas que usabas en el navegador integrado anterior.
@@ -126,7 +128,7 @@ Referencia para mando Xbox o compatible con XInput. Los controles de cada juego 
 | **LB / RB** | Cambia de categoría. En el teclado, LB borra y RB añade un espacio. |
 | **Stick derecho** | Mueve el puntero. Pulsa **A** para hacer clic tras moverlo. |
 | **Stick izquierdo** | Desplaza la página hacia arriba o abajo. |
-| **Vista ⧉** | Muestra la resolución del vídeo cuando el servicio permite leerla. |
+| **Vista ⧉** | Muestra las dimensiones del vídeo, incluidos los reproductores incrustados compatibles. Pulsa otra vez para ocultarlas. |
 
 <details>
 <summary><strong>Ajustar la imagen al televisor</strong></summary>
@@ -159,7 +161,7 @@ Cierra PC Consolizado y guarda tus datos. Si lo configuraste en AnyFSE, elige ot
 
 ## Colabora
 
-La versión 0.2.2 se ha probado en un equipo con Windows 11. Si la pruebas en otro equipo, [cuéntanos cómo te fue](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/issues/new). Indica tu versión de Windows, el mando, la pantalla y los pasos para reproducir el problema. Oculta cualquier dato personal en las capturas.
+La versión 0.2.3 se ha probado en un equipo con Windows 11. Si la pruebas en otro equipo, [cuéntanos cómo te fue](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/issues/new). Indica tu versión de Windows, el mando, la pantalla y los pasos para reproducir el problema. Oculta cualquier dato personal en las capturas.
 
 [Guía de compilación](BUILD.md) · [Historial de versiones](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases) · [Informar de un problema](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/issues)
 

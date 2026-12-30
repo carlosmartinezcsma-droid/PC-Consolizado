@@ -76,6 +76,88 @@ function plainPad([b,x,y,v]){
  if(hit&512)mouseCmd("K 39");
 }
 let CDP_PORT=0, browserPid=0;
+let webFocus=false, webPrev=0, webHeld=0, webNext=0, webMouse=false, webTicket=0;
+function webForeground(on){
+ webFocus=on;sourcePad='';sourceAt=0;webPrev=webHeld=0;webMouse=false;
+ if(!on){hideKeyboardWindow();activeCdp=null}
+}
+async function webCommand(k){
+ const pid=browserPid;
+ if(!webFocus||!braveWeb||!pid)return;
+ for(const [id,c] of Object.entries(cdpClients)){
+  const ctx=c.salaCtx;
+  if(!ctx)continue;
+  try{
+   const r=await c.Runtime.evaluate({contextId:ctx,expression:'globalThis.salaNav?.('+JSON.stringify(k)+')',returnByValue:true,userGesture:k==='A'});
+   const a=r.result?.value;
+   if(!a)continue;
+   if(pid!==browserPid||ctx!==c.salaCtx||!webFocus)return;
+   if(a==='back'){
+    const {currentIndex,entries}=await c.Page.getNavigationHistory();
+    if(currentIndex>0&&entries[currentIndex-1].url.startsWith('https://'))await c.Page.navigateToHistoryEntry({entryId:entries[currentIndex-1].id});
+    else await autoCloseChrome(c,id);
+   }else if(a==='arrow'||a==='Enter'||a==='Space')await cdpSendKey(c,PAD_KEYS[a==='arrow'?k:a]);
+   else if(a==='mouse')mouseCmd('L');
+   else if(Number.isFinite(a.x)&&Number.isFinite(a.y)){
+    const pos={x:a.x,y:a.y,button:'left',clickCount:1};
+    await c.Input.dispatchMouseEvent({type:'mousePressed',...pos});
+    await c.Input.dispatchMouseEvent({type:'mouseReleased',...pos});
+   }
+   return;
+  }catch{}
+ }
+}
+let sourcePad='',sourceAt=0;
+function takePad(source,a){
+ if(!webFocus)return;
+ const now=Date.now(),moving=a[1]||a[2],bits=a[0];
+ if(sourcePad!==source){
+  if(sourcePad&&now-sourceAt<160)return;
+  if(!bits&&!moving)return;
+  sourcePad=source;webPrev=webHeld=0;
+ }
+ if(bits||webPrev||moving)sourceAt=now;
+ webPad(a);
+}
+function webPad([b,x,y,v]){
+ const hit=b&~webPrev;webPrev=b;
+ if(!webFocus)return;
+ const kb=kbWindow?.isVisible()&&activeCdp,now=Date.now();
+ if(hit&32768){hideKeyboardWindow();mouseCmd('Exit');return}
+ if(hit&8192){if(kb){hideKeyboardWindow();webCommand('blur')}else webCommand('back');return}
+ const d=b&15;
+ if(!d)webHeld=0;
+ if(d&&(d!==webHeld||now>=webNext)){
+  webNext=now+(d!==webHeld?(kb?245:345):(kb?65:150));webHeld=d;webMouse=false;
+  const dir=d&1?'Up':d&2?'Down':d&4?'Left':'Right';
+  if(kb){routeKbAction('kb'+dir);}else webCommand(dir);
+ }
+ if(kb){
+  if(hit&4096)routeKbAction('kbPress');
+  if(hit&16)routeKbAction('kbEnter');
+  if(hit&(16384|256))routeKbAction('kbBack');
+  if(hit&512)routeKbAction('kbSpace');
+  return;
+ }
+ const mag=Math.hypot(x,y)/32768;
+ if(!d&&mag>.21){
+  if(!webMouse)webCommand('mouse');
+  webMouse=true;
+  const mul=28*Math.pow((Math.min(1,mag)-.16)/.84,1.5)/(mag*32768);
+  mouseCmd('M '+Math.round(x*mul)+' '+Math.round(y*mul));
+ }
+ if(!d&&Math.abs(v)>9500)mouseCmd('W '+Math.round(-v/1200));
+ if(hit&4096){if(webMouse)mouseCmd('L');else webCommand('A')}
+ if(hit&(2048|64))mouseCmd('L');
+ if(hit&1024)mouseCmd('R');
+ if(hit&32)webCommand('info');
+ if(hit&16)mouseCmd('K 70');
+ if(hit&16384){
+  mouseCmd('Exit');
+  if(alive(mainWindow?.webContents))setTimeout(()=>{if(alive(mainWindow?.webContents)&&!browserPid)mainWindow.webContents.executeJavaScript("if(mode==='launcher')openApp(APPS.find(a=>a.id==='web'))").catch(()=>{})},650);
+ }
+}
+
 const dataPath=path.resolve(__dirname,'../../../Perfil');
 fs.mkdirSync(dataPath,{recursive:true});app.setPath('userData',dataPath);
 let braveWeb=false,profile=path.join(app.getPath("userData"),"ext-browser");
@@ -383,11 +465,13 @@ function ensureMouseHelper(){
  if(browserPid)h.stdin.write("C "+browserPid+(plainMode?" 1":"")+"\n");
  const lines=require('readline').createInterface({input:h.stdout});
  lines.on('line',line=>{
+  if(line.startsWith('Foreground:')){if(braveWeb)webForeground(line==='Foreground:1');return}
   if(line==='CrKeyboard'){if(plainMode&&browserPid)showKeyboardWindow();return}
   if(line==='CrReady'){if(plainMode&&browserPid&&crReady!==browserPid){crReady=browserPid;fs.writeFile(path.join(app.getPath("temp"),"Sala-Crunchy-ready.txt"),String(browserPid),()=>{})}return}
   if(line.startsWith('Crunchy:')){if(plainMode&&browserPid)crWindow(Number(line.slice(8)));return}
   const a=line.split(',').map(Number);
   if(a.length!==4||!a.every(Number.isFinite)||!mainWindow||mainWindow.isDestroyed())return;
+  if(braveWeb&&browserPid&&webFocus){takePad('windows',a);return}
   if(plainMode&&browserPid&&kbWindow?.isVisible()){plainPad(a);return}
   if(mainWindow.isFocused()){
    const view=views[activeId];
@@ -395,7 +479,7 @@ function ensureMouseHelper(){
    if(view&&!alive(service)){lostView(activeId,view);return}
    const wc=service?.isFocused()?service:mainWindow.webContents;
    if(alive(wc))wc.send('sala:input',a);
-  }else if(!plainMode)for(const client of Object.values(cdpClients)){
+  }else if(!plainMode&&!braveWeb)for(const client of Object.values(cdpClients)){
    if(client.salaCtx)client.Runtime.evaluate({contextId:client.salaCtx,expression:'globalThis.salaNative={values:'+JSON.stringify(a)+',time:performance.now()};void 0'}).catch(()=>{});
   }
  });
@@ -449,6 +533,22 @@ function registeredBrave(){
     if(m&&fs.existsSync(m[1]))return m[1];
   }
 }
+// Solo el perfil dedicado de Sala, antes de iniciar Brave.
+function prepareWebProfile(dir){
+ const file=path.join(dir,'Default','Preferences');
+ try{
+  fs.mkdirSync(path.dirname(file),{recursive:true});
+  const before=fs.existsSync(file)?fs.readFileSync(file,'utf8'):'{}';
+  const prefs=JSON.parse(before);
+  if(prefs.brave?.enable_window_closing_confirm===false)return;
+  prefs.brave??={};
+  prefs.brave.enable_window_closing_confirm=false;
+  const tmp=file+'.sala-'+process.pid;
+  fs.writeFileSync(tmp,JSON.stringify(prefs),{flag:'wx'});
+  if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')===before)fs.renameSync(tmp,file);
+  else fs.unlinkSync(tmp);
+ }catch{ /* Si el perfil está bloqueado, conservar las preferencias. */ }
+}
 function launchExternal(url, opts = {}) {
   const browser = opts.web ? ['ProgramW6432','ProgramFiles','ProgramFiles(x86)','LOCALAPPDATA'].map(k=>process.env[k]).filter(Boolean)
     .map(p=>path.join(p,'BraveSoftware','Brave-Browser','Application','brave.exe')).find(p=>fs.existsSync(p)) || registeredBrave() : findBrowser();
@@ -457,6 +557,7 @@ function launchExternal(url, opts = {}) {
   // normal y evita chocar con una instancia ya abierta.
   braveWeb=!!opts.web;
   const dataDir=profile=path.join(app.getPath("userData"),braveWeb?'BraveWeb':'ext-browser');
+  if(braveWeb)prepareWebProfile(dataDir);
   let args;
   if(opts.plain){
    args=["--force-renderer-accessibility","--user-data-dir="+path.join(app.getPath("userData"),"Crunchyroll"),"--no-first-run","--no-default-browser-check","--disable-background-mode","--start-fullscreen","--new-window","https://www.crunchyroll.com/"];
@@ -472,14 +573,14 @@ function launchExternal(url, opts = {}) {
     ];
   } else {
     args = [
-      `--app=${url}`,
+      ...(opts.web?["--new-window",url]:[`--app=${url}`]),
       "--start-fullscreen",
       `--user-data-dir=${dataDir}`,
       "--no-first-run",
       "--no-default-browser-check",
       // Puerto de depuracion para que nuestro teclado (CDP) detecte el foco
       // obligatorio desde Chrome 111 para que un cliente CDP pueda conectarse.
-      "--remote-debugging-port=0","--remote-debugging-address=127.0.0.1","--disable-background-mode",
+      "--remote-debugging-port="+(opts.webPort||0),"--remote-debugging-address=127.0.0.1","--disable-background-mode",
     ];
   }
   try {
@@ -737,14 +838,16 @@ function createKeyboardWindow() {
 }
 
 function showKeyboardWindow() {
+  const ticket=++webTicket;
   const w = createKeyboardWindow();
   if (w.webContents.isLoading()) {
-    w.webContents.once("did-finish-load", () => reallyShow(w));
+    w.webContents.once("did-finish-load", () => {if(ticket===webTicket)reallyShow(w)});
   } else {
     reallyShow(w);
   }
 }
 function reallyShow(w) {
+  if(!alive(w)||!browserPid||(braveWeb&&!webFocus))return;
   if(plainMode)mouseCmd("KB 1");
   try {
     w.webContents.send("kbwin:reset");
@@ -753,6 +856,7 @@ function reallyShow(w) {
   w.setAlwaysOnTop(true, "screen-saver");
 }
 function hideKeyboardWindow() {
+  webTicket++;
   if(plainMode&&browserPid)mouseCmd("KB 0");
   if (kbWindow && !kbWindow.isDestroyed() && kbWindow.isVisible()) {
     kbWindow.hide();
@@ -762,6 +866,7 @@ function hideKeyboardWindow() {
 // Cierra la ventana-teclado y todas las conexiones CDP. Necesario para que
 // la app pueda terminar (una ventana-teclado abierta bloquea el cierre).
 function cleanupKeyboardAndCdp() {
+  webForeground(false);
   clearInterval(cdpPollTimer);
   Object.values(cdpClients).forEach((c) => {
     try {
@@ -786,11 +891,11 @@ function startCdp() {
     let targets = [];
     try {
       if(!browserPid||plainMode)return;
-      CDP_PORT=Number(fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0]);
+      if(!braveWeb)CDP_PORT=Number(fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0]);
       if(!Number.isInteger(CDP_PORT)||CDP_PORT<1024)return;
       targets = await CDP.List({ port: CDP_PORT });
     } catch (_) {
-      if (attempts > 40) clearInterval(cdpPollTimer); // ~20s sin Chrome
+      if (attempts > 40&&!braveWeb) clearInterval(cdpPollTimer); // ~20s sin Chrome
       return;
     }
     for (const t of targets) {
@@ -798,35 +903,75 @@ function startCdp() {
       attachTarget(t);
     }
   };
-  cdpPollTimer = setInterval(tryConnect, 500);
+  cdpPollTimer = setInterval(tryConnect, braveWeb?750:500);
   tryConnect();
 }
 
+function setupBraveMeter(client){
+ const sessions=new Set();
+ const options={autoAttach:true,waitForDebuggerOnStart:false,flatten:true,filter:[{type:'iframe'},{exclude:true}]};
+ let enabled=false,stop;
+ const attach=sid=>client.send('Target.setAutoAttach',options,sid).catch(()=>{});
+ client.on('Target.attachedToTarget',({sessionId,targetInfo})=>{
+  if(!enabled||targetInfo.type!=='iframe')return;
+  sessions.add(sessionId);attach(sessionId);
+ });
+ client.on('Target.detachedFromTarget',({sessionId})=>sessions.delete(sessionId));
+ client.on('disconnect',()=>{clearTimeout(stop);sessions.clear();enabled=false});
+ async function sampleSession(sid){
+  const send=(name,args)=>client.send(name,args,sid);
+  const {frameTree}=await send('Page.getFrameTree',{});
+  const frames=[];
+  function add(t){frames.push(t.frame.id);for(const f of t.childFrames||[])add(f)}
+  add(frameTree);
+  return Promise.all(frames.map(async frameId=>{
+   try{
+    const {executionContextId}=await send('Page.createIsolatedWorld',{frameId,worldName:'SalaVideoSize'});
+    const expression='('+SALA_METER.slice(SALA_METER.indexOf('function measure()'),SALA_METER.indexOf('function format('))+')()';
+    return (await send('Runtime.evaluate',{contextId:executionContextId,expression,returnByValue:true,timeout:250})).result.value;
+   }catch{return null}
+  }));
+ }
+ client.readVideo=async()=>{
+  clearTimeout(stop);
+  stop=setTimeout(()=>{
+   enabled=false;sessions.clear();
+   client.send('Target.setAutoAttach',{autoAttach:false,waitForDebuggerOnStart:false,flatten:true}).catch(()=>{});
+  },2200);
+  if(!enabled){enabled=true;await attach();await new Promise(r=>setTimeout(r,90))}
+  const results=await Promise.all([undefined,...sessions].map(s=>sampleSession(s).catch(()=>[])));
+  return results.flat().filter(v=>v&&v.w>0&&v.h>0).sort((a,b)=>b.rank-a.rank)[0]||null;
+ };
+}
+
 async function attachTarget(target) {
+  const pid=browserPid;
   let client;
   try {
     client = await CDP({ port: CDP_PORT, target });
   } catch (_) {
     return;
   }
+  if(!pid||pid!==browserPid||cdpClients[target.id]){client.close();return}
   cdpClients[target.id] = client;
   const { Page, Runtime } = client;
   try {
 
+    if(braveWeb)setupBraveMeter(client);
     client.meterFrames=new Set();
     Runtime.on("executionContextCreated",({context})=>{if(context.name===world)client.meterFrames.add(context.id)});
     Runtime.on("executionContextDestroyed",e=>client.meterFrames.delete(e.executionContextId));
-    Runtime.on("executionContextsCleared",()=>{client.salaCtx=null;client.meterFrames.clear()});
+    Runtime.on("executionContextsCleared",()=>{if(braveWeb&&activeCdp===client){hideKeyboardWindow();activeCdp=null}client.salaCtx=null;client.meterFrames.clear()});
     Runtime.on("executionContextCreated",({context})=>{if(context.name===world && context.auxData?.frameId===client.salaFrame)client.salaCtx=context.id});
     Page.on("frameNavigated",({frame})=>{if(!frame.parentId)client.salaFrame=frame.id});
     await Page.enable();client.salaFrame=(await Page.getFrameTree()).frameTree.frame.id;
     await Runtime.enable();
     for(const name of ["__couchKb","__couchPad"])await Runtime.addBinding({name,executionContextName:world});
-    await Page.addScriptToEvaluateOnNewDocument({source:(braveWeb?"globalThis.salaBrave=true;":"")+SALA_METER+";"+FOCUS_SCRIPT+";"+PAD_SCRIPT+";"+SALA_QUALITY,worldName:world,runImmediately:true});
+    await Page.addScriptToEvaluateOnNewDocument({source:braveWeb?"("+require("./brave-pad").toString()+")();"+SALA_METER:SALA_METER+";"+FOCUS_SCRIPT+";"+PAD_SCRIPT+";"+SALA_QUALITY,worldName:world,runImmediately:true});
   } catch (_) {}
 
   Runtime.on("bindingCalled", (ev) => {
-    if(ev.executionContextId!==client.salaCtx)return;
+    if(ev.executionContextId!==client.salaCtx||pid!==browserPid||(braveWeb&&!webFocus))return;
     if (ev.name === "__couchKb") {
       activeCdp = client;
       if (ev.payload === "show") {
@@ -837,6 +982,15 @@ async function attachTarget(target) {
       return;
     }
     if (ev.name === "__couchPad") {
+      if(braveWeb&&ev.payload==='measureVideo'){
+        const ctx=client.salaCtx;
+        client.readVideo().then(video=>{
+         if(ctx!==client.salaCtx||pid!==browserPid||!webFocus)return;
+         return client.Runtime.evaluate({contextId:ctx,expression:'globalThis.salaVideoReply?.('+JSON.stringify(video)+');void 0'});
+        }).catch(()=>{});
+        return;
+      }
+      if(braveWeb){const p=ev.payload.split(",").map(Number);if(p.length===3&&p.every(Number.isInteger)&&p[0]>=0&&p[0]<=65535&&Math.max(Math.abs(p[1]),Math.abs(p[2]))<=32768)takePad("brave",[...p,0]);return}
       activeCdp = client; // el tab con foco es donde escribimos/tecleamos
       handlePadAction(client, target.id, ev.payload);
       return;
@@ -878,11 +1032,12 @@ async function attachTarget(target) {
 
   client.on("disconnect", () => {
     clearInterval(stateTimer);
+    if(cdpClients[target.id]!==client)return;
     delete cdpClients[target.id];
-    if (activeCdp === client) activeCdp = null;
+    if (activeCdp === client){hideKeyboardWindow();activeCdp=null}
     if (Object.keys(cdpClients).length === 0) {
       // Chrome cerrado: recoger el teclado y dejar de reintentar.
-      clearInterval(cdpPollTimer);
+      if(!braveWeb)clearInterval(cdpPollTimer);
       hideKeyboardWindow();
     }
   });
@@ -1007,14 +1162,24 @@ function handlePadAction(client, targetId, action) {
 // ============================================================
 //  IPC: launcher (renderer) -> main
 // ============================================================
-ipcMain.handle("svc:openExternal", (_e, info) => {
+ipcMain.handle("svc:openExternal", async (_e, info) => {
   if(_e.sender!==mainWindow?.webContents)return {ok:false};
   const plain=info.id==="crunchyroll";
   if(browserPid)return {ok:false,error:"busy"};
   const web=info.id==='web';
   const url=web?webTarget(info.url):info.url;
   if(web&&!url)return {ok:false,error:'url'};
-  const res = launchExternal(url, { browser: !web&&info.browser,plain,web });
+  let webPort=0;
+  if(web){
+   webPort=await new Promise(resolve=>{
+    const srv=require("net").createServer();
+    srv.once("error",()=>resolve(0));
+    srv.listen(0,"127.0.0.1",()=>{const p=srv.address().port;srv.close(()=>resolve(p))});
+   });
+   if(!webPort||browserPid)return {ok:false,error:"busy"};
+   CDP_PORT=webPort;
+  }
+  const res = launchExternal(url, { browser: !web&&info.browser,plain,web,webPort });
   // El modo navegador usa Chrome normal (con barra): sin CDP ni teclado.
   if (res.ok && !info.browser && !plain) {
     // Conectar SIEMPRE por CDP: sirve para dos cosas, el teclado propio

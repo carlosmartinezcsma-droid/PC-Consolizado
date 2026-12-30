@@ -1,4 +1,4 @@
-# PC Consolizado · 0.2.2
+# PC Consolizado · 0.2.3
 
 Windows 10/11 x64 con .NET Framework 4.8. Cierra Playnite y Multimedia antes de instalar. Necesitas 1 GB para PC Consolizado más espacio para carátulas y Brave. Reserva 2 GB adicionales para actualizar.
 

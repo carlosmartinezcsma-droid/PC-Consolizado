@@ -321,9 +321,9 @@ class SalaPad {
 
 
  static void Read(){
-  IntPtr timer=CreateWaitableTimerEx(IntPtr.Zero,null,2,0x100002);long[] retry=new long[4];long pulse=-2000;bool moved=false;int previous=-1;long t=0;var sw=Stopwatch.StartNew();
+  IntPtr timer=CreateWaitableTimerEx(IntPtr.Zero,null,2,0x100002);long[] retry=new long[4];bool wasExternal=false;long pulse=-2000;bool moved=false;int previous=-1;long t=0;var sw=Stopwatch.StartNew();
   while(true){try{
-   if(crunchy!=0)Pause(timer,lastMove==0?10:7);else Thread.Sleep(16);IntPtr w;if(!Allowed(out w)){lastCr=-1;lastMove=0;previous=-1;Thread.Sleep(90);continue;}
+   if(crunchy!=0)Pause(timer,lastMove==0?10:7);else Thread.Sleep(16);IntPtr w;bool allowed=Allowed(out w);int owner;GetWindowThreadProcessId(w,out owner);bool external=chrome!=0&&owner==chrome;if(external!=wasExternal){Console.WriteLine(external?"Foreground:1":"Foreground:0");wasExternal=external;previous=-1;}if(!allowed){lastCr=-1;lastMove=0;previous=-1;Thread.Sleep(90);continue;}
    int b=0,x=0,y=0,v=0,lx=0;bool found=false;
    for(int i=0;i<4;i++){
     if(crunchy!=0&&sw.ElapsedMilliseconds<retry[i])continue;Pad p;if(XInputGetState(i,out p)!=0){retry[i]=sw.ElapsedMilliseconds+900+73*i;continue;}
