@@ -37,7 +37,7 @@ class Setup:Form{
   var b=new CheckBox{Text=text,Left=30,Top=y,Width=576,Height=29};Controls.Add(b);return b;
  }
  Setup(){
-  Text="PC Consolizado  ·  "+Release.Current+"  ·  Inicio Xbox beta 1";AutoScaleMode=AutoScaleMode.Dpi;
+  Text="PC Consolizado  ·  "+Release.Current+"  ·  Inicio Xbox beta 2";AutoScaleMode=AutoScaleMode.Dpi;
   Font=new Font("Segoe UI",10);ClientSize=new Size(642,568);
   StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
   BackColor=Color.FromArgb(9,22,43);ForeColor=Color.White;
@@ -52,7 +52,7 @@ class Setup:Form{
   Btn("Guía de AnyFSE",207,290,174,Guide);
   Btn("Ver estado",391,290,145,()=>MessageBox.Show(Xbox.Info(),Text));
   startup=Option("Abrir PC Consolizado al iniciar sesión en el escritorio de Windows",337);
-  any=Option("Activar modo Xbox e iniciar PC Consolizado con AnyFSE (beta)",368);
+  any=Option("Modo consola portátil · Instalar AnyFSE e iniciar en modo Xbox",368);
   any.CheckedChanged+=delegate{if(any.Checked)startup.Checked=false;};
   startup.CheckedChanged+=delegate{if(startup.Checked)any.Checked=false;};
   detail=Line("",410,52);
@@ -69,11 +69,11 @@ class Setup:Form{
   pathLabel.Text=dir;
   automatic.Checked=!File.Exists(Path.Combine(dir,"sin-actualizaciones.txt"));automatic.Enabled=!current;
   startup.Checked=any.Checked=false;
-    string reason=XboxTrial.Block();
+  string reason=XboxTrial.Block();
   startup.Visible=startup.Enabled=!current&&!Xbox.Unknown&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists;
-  any.Visible=any.Enabled=reason.Length==0;
+  any.Visible=true;any.Enabled=reason.Length==0;
   detail.Top=408;detail.Height=64;
-  detail.Text=any.Enabled?"Opcional. AnyFSE puede cambiar el tipo de dispositivo de todo el equipo para mostrar ajustes ocultos. Requiere permisos de administrador.":reason;
+  detail.Text=any.Enabled?"Opcional. AnyFSE puede cambiar el tipo de dispositivo para todo el equipo. Requiere permisos de administrador.":reason;
   any.Top=startup.Enabled?368:337;go.Text=current?"Abrir PC Consolizado":existing?"Actualizar y abrir":"Instalar y abrir";
  }
  void Guide(){

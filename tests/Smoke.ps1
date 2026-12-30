@@ -8,7 +8,7 @@ New-Item $test -ItemType Directory|Out-Null
 $ref=@('/resource:setup\release.pub,release.pub','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll','/r:System.Windows.Forms.dll')
 & $csc /nologo /platform:x64 /codepage:65001 "/out:$test\Smoke.exe" @ref setup\Update.cs build\Version.cs tests\Smoke.cs
 if($LASTEXITCODE){throw 'compile'}
-$files=@($test,"dist\PC-Consolizado-$v-Portable.zip",'dist\actualizacion.txt',"dist\PC-Consolizado-$v-Setup.exe")
+$files=@($test,"dist\PC-Consolizado-$v-Portable.zip",'dist\actualizacion.txt',"dist\PC-Consolizado-$v-Xbox-Beta2.exe")
 if($OldZip){$files+=$OldZip}
 & ".\$test\Smoke.exe" @files
 if($LASTEXITCODE){throw 'Smoke test failed'}

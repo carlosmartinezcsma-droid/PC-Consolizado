@@ -19,7 +19,10 @@ static class Xbox {
  public static string Home="",AnyApp="";
  public static bool Boot,Active,Unknown;
  public static bool? Supported;
- public static bool Configured { get{return Boot||Active||Home.Length>0;} }
+ public static bool DefaultHome(string home){
+  return String.IsNullOrEmpty(home)||String.Equals(home,"Microsoft.GamingApp_8wekyb3d8bbwe!Microsoft.Xbox.App",StringComparison.OrdinalIgnoreCase);
+ }
+ public static bool Configured { get{return Boot||!DefaultHome(Home);} }
  public static bool Any { get{return Home.StartsWith("ArtemShpynov.AnyFSE",StringComparison.OrdinalIgnoreCase)||AnyApp.Length!=0;} }
  public static bool StartupExists {
   get{
@@ -43,7 +46,7 @@ static class Xbox {
  }
  public static string Info(){
   Read();
-  string state=Active?"Modo Xbox activo":Configured?"Modo Xbox configurado":Supported==true?"Modo Xbox compatible":"Disponibilidad de modo Xbox sin confirmar";
+  string state=Active?"Modo Xbox en uso":Configured?"Inicio de juegos configurado":Home.Length>0?"Xbox de Windows · Sin inicio automático":Supported==true?"Modo Xbox compatible":"Disponibilidad de modo Xbox sin confirmar";
   if(Any)state+=" · AnyFSE detectado";
   if(Boot)state+=" · Inicio Xbox activado";
   return state;

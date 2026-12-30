@@ -28,7 +28,12 @@ static class XboxTrial {
  public static string Block(){
   try{
    Xbox.Read();
-   if(Xbox.Unknown||Xbox.Configured||Xbox.Any||Xbox.StartupExists)return "Se conserva el inicio existente o no se pudo comprobar.";
+   if(Xbox.Unknown)return "No se pudo leer la configuración de Windows. Se conserva el inicio.";
+   if(Xbox.Any)return "Ya se detectó AnyFSE. Se conservan su configuración y su aplicación de inicio.";
+   if(Xbox.Boot)return "Ya hay un arranque Xbox activado. No se cambiará.";
+   if(Xbox.Configured)return "Ya hay otra aplicación de inicio de juegos. No se cambiará.";
+   if(Xbox.Active)return "Vuelve al escritorio de Windows y abre de nuevo el instalador para configurar el inicio.";
+   if(Xbox.StartupExists)return "Se conserva el acceso de inicio existente de Playnite, AnyFSE o PC Consolizado.";
    using(var key=Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\AnyFSE"))
     if(key!=null)return "Ya existe AnyFSE.";
    if(Directory.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"AnyFSE"))||
@@ -106,7 +111,7 @@ static class XboxTrial {
  internal static void Configure(RegistryKey key,string path,string exe,Action install,Func<string,bool> registered){
   const string home="GamingHomeApp",boot="StartupToGamingHome";
   object previous=key.GetValue(home),priorBoot=key.GetValue(boot);
-  if((previous!=null&&!object.Equals(previous,""))||(priorBoot!=null&&!object.Equals(priorBoot,0))||File.Exists(path))throw new IOException("Se conserva la configuración existente.");
+  if((previous!=null&&(!(previous is string)||!Xbox.DefaultHome((string)previous)))||(priorBoot!=null&&!object.Equals(priorBoot,0))||File.Exists(path))throw new IOException("Se conserva la configuración existente.");
   string json=Seed(exe);
   Directory.CreateDirectory(Path.GetDirectoryName(path));
   using(var output=new StreamWriter(new FileStream(path,FileMode.CreateNew),new UTF8Encoding(false)))output.Write(json);

@@ -52,7 +52,7 @@ function plainPad([b,x,y,v]){
  const d=b&15;
  if(!d)plain.dir=0;
  if(d&&(plain.dir!==d||now>=plain.next)){
-  plain.next=now+(d!==plain.dir?380:145);plain.dir=d;plain.pointer=false;
+  plain.next=now+(d!==plain.dir?(kb?245:380):(kb?65:145));plain.dir=d;plain.pointer=false;
   if(kb)routeKbAction(d&1?'kbUp':d&2?'kbDown':d&4?'kbLeft':'kbRight');
   else mouseCmd("K "+(d&1?38:d&2?40:d&4?37:39));
  }
@@ -78,7 +78,7 @@ function plainPad([b,x,y,v]){
 let CDP_PORT=0, browserPid=0;
 const dataPath=path.resolve(__dirname,'../../../Perfil');
 fs.mkdirSync(dataPath,{recursive:true});app.setPath('userData',dataPath);
-const profile=path.join(app.getPath("userData"),"ext-browser");
+let braveWeb=false,profile=path.join(app.getPath("userData"),"ext-browser");
 const world="SalaCtrl";
 if(!app.requestSingleInstanceLock())app.quit();
 app.on('second-instance',()=>{if(mainWindow){mainWindow.show();mainWindow.focus()}});
@@ -169,7 +169,7 @@ function layoutActiveView() {
     view.setBounds({ x: 0, y: 0, width: w, height: h });
     return;
   }
-  const top = activeId==='web'?64:0;
+  const top = activeId==='web'&&!fsOverride?64:0;
   const bottom = Math.min(insets.bottom, h - top);
   view.setBounds({
     x: 0,
@@ -441,11 +441,13 @@ function findBrowser() {
 }
 
 function launchExternal(url, opts = {}) {
-  const browser = findBrowser();
+  const browser = opts.web ? ['ProgramW6432','ProgramFiles','ProgramFiles(x86)','LOCALAPPDATA'].map(k=>process.env[k]).filter(Boolean)
+    .map(p=>path.join(p,'BraveSoftware','Brave-Browser','Application','brave.exe')).find(p=>fs.existsSync(p)) : findBrowser();
   if (!browser) return { ok: false, error: "no-browser" };
   // Perfil dedicado: mantiene tus logins de streaming aparte de tu Chrome
   // normal y evita chocar con una instancia ya abierta.
-  const dataDir = path.join(app.getPath("userData"), "ext-browser");
+  braveWeb=!!opts.web;
+  const dataDir=profile=path.join(app.getPath("userData"),braveWeb?'BraveWeb':'ext-browser');
   let args;
   if(opts.plain){
    args=["--force-renderer-accessibility","--user-data-dir="+path.join(app.getPath("userData"),"Crunchyroll"),"--no-first-run","--no-default-browser-check","--disable-background-mode","--start-fullscreen","--new-window","https://www.crunchyroll.com/"];
@@ -619,7 +621,7 @@ function styleSala(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',styleSala);else styleSala();
 
-  var prev = {}, heldDir = null, nextRep = 0;
+  globalThis.salaActivate=()=>{const a=salaItem;if(!a?.isConnected||!document.hasFocus())return;unfocusSala();a.focus();a.click()};var prev = {}, heldDir = null, nextRep = 0;
   function isSony(gp){ var id=(gp.id||"").toLowerCase();
     return /054c|0ce6|sony|dualshock|dual shock|dualsense|wireless controller/.test(id); }
   function map(gp){
@@ -642,15 +644,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     // Solo actuar si ESTA pagina (Chrome) tiene el foco; si esta de fondo
     // manda el launcher. Evita que dos superficies lean el mando a la vez.
     if(!document.hasFocus()){ requestAnimationFrame(loop); return; }
-    var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    var pads=[];try{pads=navigator.getGamepads()}catch{}
     var gp=salaPad(pads);
     if(gp){
       var M=map(gp);
       var field = !!window.__couchField;
       var pre = field ? "kb" : "";
       var d = dirNow(gp,M);
-      if(d){ mouseMode=false;if(d!==heldDir){ heldDir=d; nextRep=ts+380; if(field||!stepSala(d))send(pre+d); }
-             else if(ts>nextRep){ nextRep=ts+140; if(field||!stepSala(d))send(pre+d); } }
+      if(d){ mouseMode=false;if(d!==heldDir){ heldDir=d; nextRep=ts+(field?245:380); if(field||!stepSala(d))send(pre+d); }
+             else if(ts>nextRep){ nextRep=ts+(field?65:140); if(field||!stepSala(d))send(pre+d); } }
       else heldDir=null;
       // Raton: stick derecho mueve el cursor real (via el auxiliar del main).
       var mx=gp.axes[2]||0, my=gp.axes[gp.mapping==="standard"?3:5]||0, mmag=Math.sqrt(mx*mx+my*my);
@@ -662,7 +664,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       // Clicks: R2 / L3 = izquierdo, L2 = derecho.
       if(edge(gp,M.r2)||edge(gp,M.l3)) send("L");
       if(edge(gp,M.l2)) send("R");
-      if(edge(gp,M.confirm)||edge(gp,M.touchpad)) {if(field)send("kbPress");else if(salaItem?.isConnected){const a=salaItem;unfocusSala();a.focus();a.click()}else send(mouseMode?"L":window.__salaMedia?.video()?"Space":"Enter")}
+      if(edge(gp,M.confirm)||edge(gp,M.touchpad)) {if(field)send("kbPress");else if(salaItem?.isConnected){if(globalThis.salaBrave)send("ActivateWeb");else{const a=salaItem;unfocusSala();a.focus();a.click()}}else send(mouseMode?"L":window.__salaMedia?.video()?"Space":"Enter")}
       if(edge(gp,M.back)){mouseMode=false;unfocusSala();if(field)send("kbClose");else if(!window.__salaMedia?.back())send("Esc")}
       if(edge(gp,M.square)) send(field?"kbBack":"Space");
       if(edge(gp,M.triangle)) send("Home");
@@ -811,7 +813,7 @@ async function attachTarget(target) {
     await Page.enable();client.salaFrame=(await Page.getFrameTree()).frameTree.frame.id;
     await Runtime.enable();
     for(const name of ["__couchKb","__couchPad"])await Runtime.addBinding({name,executionContextName:world});
-    await Page.addScriptToEvaluateOnNewDocument({source:SALA_METER+";"+FOCUS_SCRIPT+";"+PAD_SCRIPT+";"+SALA_QUALITY,worldName:world,runImmediately:true});
+    await Page.addScriptToEvaluateOnNewDocument({source:(braveWeb?"globalThis.salaBrave=true;":"")+SALA_METER+";"+FOCUS_SCRIPT+";"+PAD_SCRIPT+";"+SALA_QUALITY,worldName:world,runImmediately:true});
   } catch (_) {}
 
   Runtime.on("bindingCalled", (ev) => {
@@ -858,7 +860,7 @@ async function attachTarget(target) {
       clearInterval(stateTimer);
       return;
     }
-    if (prevState === "fullscreen" && (st === "normal" || st === "maximized")) {
+    if (!braveWeb && prevState === "fullscreen" && (st === "normal" || st === "maximized")) {
       clearInterval(stateTimer);
       autoCloseChrome(client, target.id);
     }
@@ -970,6 +972,16 @@ function handlePadAction(client, targetId, action) {
   // ○ = salir: un Escape sintetico NO saca de la pantalla completa HTML5 (eso
   // lo maneja el navegador, no la pagina), asi que llamamos a exitFullscreen()
   // y ademas mandamos Escape para el "atras" propio del servicio.
+  if(braveWeb&&action==="ActivateWeb"&&client.salaCtx)return client.Runtime.evaluate({contextId:client.salaCtx,expression:"globalThis.salaActivate?.()",userGesture:true}).catch(()=>{});
+  if(braveWeb&&action==="Esc"){
+    client.Runtime.evaluate({contextId:client.salaCtx,expression:"!!document.fullscreenElement",returnByValue:true}).then(async r=>{
+     if(r.result.value)return client.Runtime.evaluate({contextId:client.salaCtx,expression:"document.exitFullscreen()"});
+     const {currentIndex,entries}=await client.Page.getNavigationHistory();
+     if(currentIndex>0&&entries[currentIndex-1].url.startsWith('https://'))await client.Page.navigateToHistoryEntry({entryId:entries[currentIndex-1].id});
+     else await autoCloseChrome(client,targetId);
+    }).catch(()=>{});
+    return;
+  }
   if (action === "Esc") {
     try {
       client.Runtime.evaluate({
@@ -990,7 +1002,10 @@ ipcMain.handle("svc:openExternal", (_e, info) => {
   if(_e.sender!==mainWindow?.webContents)return {ok:false};
   const plain=info.id==="crunchyroll";
   if(browserPid)return {ok:false,error:"busy"};
-  const res = launchExternal(info.url, { browser: info.browser,plain });
+  const web=info.id==='web';
+  const url=web?webTarget(info.url):info.url;
+  if(web&&!url)return {ok:false,error:'url'};
+  const res = launchExternal(url, { browser: !web&&info.browser,plain,web });
   // El modo navegador usa Chrome normal (con barra): sin CDP ni teclado.
   if (res.ok && !info.browser && !plain) {
     // Conectar SIEMPRE por CDP: sirve para dos cosas, el teclado propio
@@ -1068,7 +1083,7 @@ ipcMain.handle("sys:scheduleShutdown", (_e, minutes) => {
 });
 // La ventana-teclado envia las teclas -> inyectar en Chrome via CDP.
 ipcMain.on("kbwin:char", (e,ch)=>{if(e.sender!==kbWindow?.webContents||typeof ch!=="string"||ch.length!==1)return;if(plainMode)mouseCmd("U "+ch.charCodeAt(0));else cdpType(ch)});
-ipcMain.on("kbwin:key", (e,code)=>{if(e.sender!==kbWindow?.webContents)return;if(plainMode)sendPlainKey(code);else cdpKey(code)});
+ipcMain.on("kbwin:key", (e,code)=>{if(e.sender!==kbWindow?.webContents)return;if(plainMode)sendPlainKey(code);else {const c=activeCdp;cdpKey(code).then(()=>{if(code==="Enter"&&c===activeCdp){hideKeyboardWindow();c?.Runtime.evaluate({contextId:c.salaCtx,expression:"document.activeElement?.blur()"}).catch(()=>{})}})}});
 ipcMain.on("kbwin:hide", () => {
   hideKeyboardWindow();
   // Quitar el foco del campo en Chrome para que no reaparezca enseguida.

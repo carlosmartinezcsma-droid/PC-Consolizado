@@ -16,7 +16,7 @@ window.launcher.onSala(values=>globalThis.salaNative={values,time:performance.no
 // ============================================================
 
 const cfg = window.launcher.getConfig();
-const APPS = cfg.apps || [];
+const APPS = (cfg.apps || []).map(a=>a.id==="web"?{...a,name:"Brave",desc:"Busca o escribe una dirección · Y para volver a Sala",external:false}:a);
 
 // Estado global: 'launcher' | 'app' | 'keyboard'
 let mode = "launcher";
@@ -248,7 +248,7 @@ function openFocused() {
 
 const webBar=document.createElement('div');
 webBar.style.cssText='display:none;position:fixed;inset:0 0 auto;height:64px;background:#091529;color:white;align-items:center;gap:1.3vw;padding:0 2vw;font:500 clamp(15px,1.1vw,24px) Segoe UI;z-index:1000';
-webBar.innerHTML='<button style="color:white;background:none;border:0;font:inherit;cursor:pointer">‹ B  Atrás</button><input aria-label="Buscar o escribir una dirección" autocomplete="off" spellcheck="false" placeholder="Busca o escribe una dirección web" style="min-width:0;flex:1;border:1px solid #7193bc;border-radius:32px;background:#172d4a;color:white;font:inherit;padding:7px 20px"><span>X  Buscar　 Y  Sala</span>';
+webBar.innerHTML='<button style="color:white;background:none;border:0;font:inherit;cursor:pointer">‹ B  Atrás</button><input aria-label="Buscar o escribir una dirección" autocomplete="off" spellcheck="false" placeholder="Brave · Busca o escribe una dirección web" style="min-width:0;flex:1;border:1px solid #7193bc;border-radius:32px;background:#172d4a;color:white;font:inherit;padding:7px 20px"><span>X  Buscar　 Y  Sala</span>';
 document.body.append(webBar);
 const address=webBar.querySelector('input');
 let webUrl='',editing=false;
@@ -264,7 +264,13 @@ webBar.querySelector('button').onclick=()=>{handleBackAction();window.launcher.w
 async function submitAddress(){
  const text=address.value.trim();
  hideKeyboard();
- if(text&&!await window.launcher.webGo(text))address.value='Usa una dirección HTTPS o busca por palabras';
+ try{
+  const result=await window.launcher.openExternal({id:'web',url:text||'https://search.brave.com/',keyboard:true});
+  if(result?.ok){backToLauncher();return}
+  if(result?.error==='url'){webEdit();showToast('Usa HTTPS o escribe una búsqueda',true);return}
+  backToLauncher();
+  showToast(result?.error==='busy'?'Cierra el servicio abierto con Y':'Instala Brave para navegar desde Sala',true);
+ }catch{backToLauncher();showToast('No se pudo iniciar Brave',true)}
 }
 
 
@@ -313,7 +319,7 @@ async function openApp(app) {
   appScreen.classList.add("is-active");
   // El servicio ocupa toda la ventana hasta abrir el teclado.
   window.launcher.setInsets(SERVICE_BAR_H, 0);
-  window.launcher.openService({ id: app.id, url: app.url });
+  if(app.id!=='web')window.launcher.openService({ id: app.id, url: app.url });
   if(app.id==='web')webEdit();
 }
 
@@ -342,6 +348,7 @@ function backToLauncher() {
 // Boton/atajo unico para "volver": si el teclado esta abierto lo cierra
 // primero (igual que B/Esc), si no, sale del servicio al inicio.
 function handleBackAction() {
+  if(currentService==='web')return backToLauncher();
   if (mode === "keyboard") hideKeyboard();
   else if(mode==="app"&&["youtube","twitch","plex","web"].includes(currentService))sendSpecial("Escape");
   else if(mode==="app")backToLauncher();
@@ -514,6 +521,7 @@ function pressKey(key) {
 //     se reordenan (□=0, ✕=1, ○=2, △=3) y el D-pad viaja por el "hat"
 //     en axes[9]. Este es el caso que antes no respondia.
 const prevButtons = {};
+let repeatDir=null,repeatAt=0,repeatStart=0;
 let prevHat = null; // ultima direccion del hat (para el flanco del D-pad DS4)
 let scrollCooldown = 0; // ritmo de la rueda con el stick izquierdo
 
@@ -644,6 +652,13 @@ function handlePad(gp, ts, fromService=false) {
     if (d && d !== prevHat) dir = d;
     prevHat = d;
   }
+  if(mode==='keyboard'){
+    const held=M.up==null?hatToDir(gp.axes[9]):['up','down','left','right'].find(k=>gp.buttons[M[k]]?.pressed);
+    dir=null;
+    if(held&&held!==repeatDir){dir=held;repeatStart=ts;repeatAt=ts+245}
+    else if(held&&ts>=repeatAt){dir=held;repeatAt=ts+(ts-repeatStart>690?55:90)}
+    repeatDir=held;
+  }else repeatDir=null;
   if (dir){pointerAction=false;navigate(dir)}
 
   // --- Botones de accion (mismos para Xbox y DS4) ---

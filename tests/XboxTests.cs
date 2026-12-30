@@ -5,6 +5,7 @@ class XboxTests{
  static void Assert(bool ok){if(!ok)throw new Exception("Trial test failed");}
  static void Main(){
   Console.WriteLine(Xbox.Info()+" / "+XboxTrial.Block());
+  Assert(Xbox.DefaultHome("")&&Xbox.DefaultHome("Microsoft.GamingApp_8wekyb3d8bbwe!Microsoft.Xbox.App")&&!Xbox.DefaultHome("My.Custom!App"));
   Assert(XboxTrial.Eligible(26100,8328,true,false,true));
   Assert(XboxTrial.Eligible(26200,10000,true,false,true));
   Assert(!XboxTrial.Eligible(26200,8327,true,false,true));
@@ -23,7 +24,7 @@ class XboxTests{
      if(i==1)key.SetValue(h,"Original");
      if(i==2)key.SetValue(b,1);
      if(i==3)File.WriteAllText(path,"original");
-     if(i==7){key.SetValue(h,"");key.SetValue(b,0);}
+     if(i==7||i==0){key.SetValue(h,"Microsoft.GamingApp_8wekyb3d8bbwe!Microsoft.Xbox.App");key.SetValue(b,0);}
      object old=key.GetValue(h),boot=key.GetValue(b);
      bool ran=false,failed=false;
      try{

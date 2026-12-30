@@ -1,12 +1,22 @@
-# Inicio Xbox · Beta 1 para PC Consolizado 0.2.0
+# PC Consolizado 0.2.1 · Beta 2
 
-Esta prueba cambia **solo el instalador**. Contiene el portable estable 0.2.0. No se distribuye mediante el actualizador. Si tu PC ya arranca como quieres, puedes seguir usando la versión estable.
+**Instalador de prueba para Windows x64.** La versión estable sigue en 0.2.0. Esta beta se instala manualmente y no se envía mediante el actualizador.
+
+Si ya usas 0.2.0 o la beta 1, cierra Playnite y Multimedia, abre el nuevo EXE y comprueba que ha detectado tu carpeta anterior. No hace falta borrar la biblioteca. Puedes probar los cambios de Juegos y Multimedia sin activar el modo consola.
+
+## Cambios
+
+- **Juegos.** Clasifica los juegos instalados al recibirlos de Playnite y repara los que quedaron sin categoría al arrancar. Biblioteca sigue reuniendo todas las entradas. Se revisan también accesos de aplicaciones conocidas en el escritorio y se reutilizan iconos si falta la portada.
+- **Brave.** El navegador de Sala requiere [Brave para Windows](https://brave.com/download/). No cambia a Chrome ni Edge si falta Brave. Usa un perfil nuevo con sus protecciones predeterminadas y un puerto de control local para el mando. Puede ser necesario iniciar sesión de nuevo en el navegador web. Los perfiles de los servicios independientes se conservan. No uses el perfil de Sala para información sensible.
+- **Vídeo.** Escribe una búsqueda o dirección HTTPS y pulsa Start. El vídeo se abre en una ventana nativa de Brave. B sale del vídeo a pantalla completa o vuelve atrás. Y vuelve a Sala. Si Brave muestra su aviso de privacidad inicial, elige tu preferencia con el stick derecho y A para despejar la franja superior.
+- **Teclado.** Mantén pulsada la cruceta para recorrer las teclas rápidamente.
+- **Inicio Xbox.** La selección predeterminada de la app de Xbox sin arranque automático ya no bloquea por sí sola la instalación de AnyFSE. El asistente pide confirmación antes de sustituir esa selección. Se respetan los inicios activos y los lanzadores personalizados.
 
 ## Cómo probarlo
 
 1. Crea un punto de restauración y cierra Playnite y Multimedia. Descarga el EXE de esta publicación y verifica su SHA-256. El instalador no tiene certificado comercial de Windows.
 2. Usa una cuenta administradora de Windows 11 x64 y una carpeta local fija. Esta beta se limita a las compilaciones 26100 y 26200, revisión 8328 o posterior, con la API de juegos disponible. Puedes consultar la compilación con winver.
-3. Marca **Activar modo Xbox e iniciar PC Consolizado con AnyFSE (beta)**. La casilla viene desmarcada. Si ya tienes AnyFSE, un inicio de juegos configurado o indicios de una instalación previa, la opción se oculta. No desinstales tu configuración para probarla.
+3. Marca **Modo consola portátil · Instalar AnyFSE e iniciar en modo Xbox**. La casilla viene desmarcada. Si ya tienes AnyFSE, un inicio de juegos configurado o indicios de una instalación previa, la casilla queda visible pero deshabilitada y se muestra el motivo. No desinstales tu configuración para probarla.
 4. Lee el aviso y decide si quieres continuar. Se necesita Internet y la aprobación de administrador de la misma cuenta. No cambies de cuenta en el aviso.
 5. Espera la confirmación del registro. Reinicia cuando quieras y comprueba si entra en PC Consolizado. No se reinicia automáticamente.
 

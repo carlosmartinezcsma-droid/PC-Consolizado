@@ -64,12 +64,17 @@ static class Sala {
     if(name!="Juegos")apps.Add(cat.Id);
     settings.Category=new IdItemFilterItemProperties(cat.Id);
    }
-   if(!db.FilterPresets.Any(p=>p.Name==name))db.FilterPresets.Add(new FilterPreset{Name=name,Settings=settings,ShowInFullscreeQuickSelection=true});
+   var preset=db.FilterPresets.FirstOrDefault(p=>p.Name==name);
+   if(preset==null)db.FilterPresets.Add(new FilterPreset{Name=name,Settings=settings,ShowInFullscreeQuickSelection=true});
+   else if(name!="Biblioteca"&&(preset.Settings.Category==null||preset.Settings.Category.Ids==null||!preset.Settings.Category.Ids.Contains(cats[name]))){
+    preset.Settings.Category=settings.Category;db.FilterPresets.Update(preset);
+   }
   }
   var folder=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Multimedia");
-  foreach(string row in new[]{"inicio|Sala Multimedia","youtube|YouTube","web|Navegador web","crunchyroll|Crunchyroll","max|HBO Max"}){
+  foreach(string row in new[]{"inicio|Sala Multimedia","youtube|YouTube","web|Brave · Navegador web","crunchyroll|Crunchyroll","max|HBO Max"}){
    var parts=row.Split('|');var key="salapc:"+parts[0];var exe=Path.Combine(folder,"CouchSala.exe");
    var g=db.Games.FirstOrDefault(x=>x.GameId==key);
+   if(g!=null&&parts[0]=="web"&&g.Name=="Navegador web"){g.Name=parts[1];db.Games.Update(g);}
    if(g!=null&&g.InstallDirectory==folder)continue;
    bool fresh=g==null;
    if(fresh)g=new Game{Name=parts[1],GameId=key,IsInstalled=true,IncludeLibraryPluginAction=false,CategoryIds=new List<Guid>{cats["Multimedia"]}};
