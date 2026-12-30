@@ -28,11 +28,12 @@ static class Xbox {
   }
  }
  public static void Read(){
+  Home=AnyApp="";Boot=Active=Unknown=false;Supported=null;
   try{
    Home=Convert.ToString(Registry.GetValue(reg,"GamingHomeApp",""))??"";
    Boot=Convert.ToInt32(Registry.GetValue(reg,"StartupToGamingHome",0))==1;
    using(var packages=Registry.CurrentUser.OpenSubKey(@"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages"))
-    if(packages!=null&&packages.GetSubKeyNames().Any(n=>n.StartsWith("ArtemShpynov.AnyFSE_",StringComparison.OrdinalIgnoreCase)&&n.EndsWith("_by4wjhxmygwn4",StringComparison.OrdinalIgnoreCase)))AnyApp="ArtemShpynov.AnyFSE_by4wjhxmygwn4!App";
+    if(packages!=null&&packages.GetSubKeyNames().Any(n=>n.StartsWith("ArtemShpynov.AnyFSE",StringComparison.OrdinalIgnoreCase)&&n.EndsWith("_by4wjhxmygwn4",StringComparison.OrdinalIgnoreCase)))AnyApp="ArtemShpynov.AnyFSE_by4wjhxmygwn4!App";
   }catch{Unknown=true;}
   try{
    if(IsApiSetImplemented("api-ms-win-gaming-experience-l1-1-0")){

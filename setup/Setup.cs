@@ -37,7 +37,7 @@ class Setup:Form{
   var b=new CheckBox{Text=text,Left=30,Top=y,Width=576,Height=29};Controls.Add(b);return b;
  }
  Setup(){
-  Text="PC Consolizado  ·  "+Release.Current;AutoScaleMode=AutoScaleMode.Dpi;
+  Text="PC Consolizado  ·  "+Release.Current+"  ·  Inicio Xbox beta 1";AutoScaleMode=AutoScaleMode.Dpi;
   Font=new Font("Segoe UI",10);ClientSize=new Size(642,568);
   StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
   BackColor=Color.FromArgb(9,22,43);ForeColor=Color.White;
@@ -52,7 +52,7 @@ class Setup:Form{
   Btn("Guía de AnyFSE",207,290,174,Guide);
   Btn("Ver estado",391,290,145,()=>MessageBox.Show(Xbox.Info(),Text));
   startup=Option("Abrir PC Consolizado al iniciar sesión en el escritorio de Windows",337);
-  any=Option("Configurar AnyFSE al terminar (opcional, requiere modo Xbox compatible)",368);
+  any=Option("Activar modo Xbox e iniciar PC Consolizado con AnyFSE (beta)",368);
   any.CheckedChanged+=delegate{if(any.Checked)startup.Checked=false;};
   startup.CheckedChanged+=delegate{if(startup.Checked)any.Checked=false;};
   detail=Line("",410,52);
@@ -69,10 +69,12 @@ class Setup:Form{
   pathLabel.Text=dir;
   automatic.Checked=!File.Exists(Path.Combine(dir,"sin-actualizaciones.txt"));automatic.Enabled=!current;
   startup.Checked=any.Checked=false;
-  startup.Visible=any.Visible=startup.Enabled=any.Enabled=!current&&!Xbox.Unknown&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists;
-  detail.Top=startup.Enabled?408:348;detail.Height=startup.Enabled?58:90;
-  detail.Text=startup.Enabled?"Opcional. Usa Ajustes de Xbox para activar el modo Xbox si Windows lo ofrece. El inicio en el escritorio es una alternativa independiente.":"Se conservará el inicio actual. PC Consolizado no modificará Windows ni AnyFSE. Si quieres usarlo como inicio de Xbox, consulta la guía de AnyFSE.";
-  go.Text=current?"Abrir PC Consolizado":existing?"Actualizar y abrir":"Instalar y abrir";
+    string reason=XboxTrial.Block();
+  startup.Visible=startup.Enabled=!current&&!Xbox.Unknown&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists;
+  any.Visible=any.Enabled=reason.Length==0;
+  detail.Top=408;detail.Height=64;
+  detail.Text=any.Enabled?"Opcional. AnyFSE puede cambiar el tipo de dispositivo de todo el equipo para mostrar ajustes ocultos. Requiere permisos de administrador.":reason;
+  any.Top=startup.Enabled?368:337;go.Text=current?"Abrir PC Consolizado":existing?"Actualizar y abrir":"Instalar y abrir";
  }
  void Guide(){
   string exe=Path.Combine(dir,"PC Consolizado.exe");if(!File.Exists(exe))exe=Path.Combine(dir,"SalaPC.exe");
@@ -91,6 +93,8 @@ class Setup:Form{
   link.WorkingDirectory=dir;link.Arguments=args;link.Save();
  }
  async void Install(){
+    bool trial=any.Enabled&&any.Checked;
+  if(trial&&MessageBox.Show(this,XboxTrial.Warning,"Inicio Xbox experimental",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
   working=true;go.Enabled=browse.Enabled=automatic.Enabled=startup.Enabled=any.Enabled=false;
   try{
    bool existing=Deploy.IsInstall(dir);
@@ -104,7 +108,17 @@ class Setup:Form{
     Xbox.Read();
     if(startup.Checked&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists&&!Xbox.Unknown)Shortcut(Environment.GetFolderPath(Environment.SpecialFolder.Startup),dir,"--inicio");
    }
-   if(any.Checked&&!current){Guide();working=false;Close();return;}
+   if(trial){
+    summary.Text="Verificando e instalando AnyFSE…";
+    detail.Text="Acepta el aviso de Windows solo desde la misma cuenta. Espera a que termine el registro.";
+    try{
+     await Task.Run(()=>XboxTrial.Install(dir));
+     MessageBox.Show(this,"Windows guardó AnyFSE como inicio de PC Consolizado. Reinicia cuando quieras para probarlo. Si Windows lo ignora, revisa Configuración > Juegos > Modo Xbox.",Text);
+    }catch(Exception failure){
+     MessageBox.Show(this,"PC Consolizado está instalado. La configuración de Xbox no se completó.\n\n"+failure.GetBaseException().Message+"\n\nSi AnyFSE llegó a instalarse, revisa Configuración > Juegos y desinstálalo desde Aplicaciones para revertir sus cambios. No se reinició el PC.",Text);
+     working=false;go.Enabled=browse.Enabled=true;RefreshPath();return;
+    }
+   }
    Process.Start(new ProcessStartInfo(Path.Combine(dir,"SalaPC.exe")){WorkingDirectory=dir});working=false;Close();
   }catch(Exception ex){working=false;MessageBox.Show(ex.GetBaseException().Message,Text);go.Enabled=browse.Enabled=true;RefreshPath();}
  }
