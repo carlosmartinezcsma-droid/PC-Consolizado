@@ -13,7 +13,7 @@ class Setup:Form{
  static readonly string DefaultDir=Path.Combine(Programs,"PCConsolizado");
  string dir=DefaultDir;
  Label pathLabel,detail,summary,brave;
- CheckBox startup,automatic;
+ CheckBox startup,automatic,any;
  Button go,browse;
  ProgressBar bar;
  bool working;
@@ -37,8 +37,8 @@ class Setup:Form{
   var b=new CheckBox{Text=text,Left=30,Top=y,Width=576,Height=29};Controls.Add(b);return b;
  }
  Setup(){
-  Text="PC Consolizado  ·  "+Release.Current;AutoScaleMode=AutoScaleMode.Dpi;
-  Font=new Font("Segoe UI",10);ClientSize=new Size(642,568);
+  Text="PC Consolizado  ·  "+Release.Current+"  ·  Inicio Xbox beta 3";AutoScaleMode=AutoScaleMode.Dpi;
+  Font=new Font("Segoe UI",10);ClientSize=new Size(642,610);
   StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
   BackColor=Color.FromArgb(9,22,43);ForeColor=Color.White;
   Line("PC Consolizado",18,49,24,true);
@@ -49,14 +49,17 @@ class Setup:Form{
   Line("Inicio de Windows",209,28,12,true);
   Line(Xbox.Info(),243,44);
   Btn("Ajustes de Xbox",29,290,168,Xbox.Settings);
-
-  Btn("Ver estado",207,290,145,()=>MessageBox.Show(Xbox.Info(),Text));
+  Btn("Guía de AnyFSE",207,290,174,Guide);
+  Btn("Ver estado",391,290,145,()=>MessageBox.Show(Xbox.Info(),Text));
   startup=Option("Abrir PC Consolizado al iniciar sesión en el escritorio de Windows",337);
-  brave=Line("",373,45,10,true);
-  detail=Line("",422,48);
-  bar=new ProgressBar{Left=30,Top=475,Width=580,Height=5};Controls.Add(bar);
-  go=Btn("Instalar y abrir",29,496,245,Install);go.BackColor=Color.FromArgb(25,97,191);
-  Btn("Cancelar",478,496,132,Close);
+  any=Option("Modo consola portátil · Instalar AnyFSE e iniciar en modo Xbox",368);
+  any.CheckedChanged+=delegate{if(any.Checked)startup.Checked=false;};
+  startup.CheckedChanged+=delegate{if(startup.Checked)any.Checked=false;};
+  detail=Line("",405,52);
+  brave=Line("",458,44,10,true);
+  bar=new ProgressBar{Left=30,Top=514,Width=580,Height=5};Controls.Add(bar);
+  go=Btn("Instalar y abrir",29,535,245,Install);go.BackColor=Color.FromArgb(25,97,191);
+  Btn("Cancelar",478,535,132,Close);
   dir=Pick(Programs);RefreshPath();
   FormClosing+=delegate(object sender,FormClosingEventArgs e){if(working)e.Cancel=true;};
  }
@@ -66,14 +69,26 @@ class Setup:Form{
   summary.Text=!existing?"Nueva instalación para tu usuario":current?"Ya está instalado. Se conservan los archivos.":"Actualizar sin borrar biblioteca, perfiles ni ajustes";
   pathLabel.Text=dir;
   automatic.Checked=!File.Exists(Path.Combine(dir,"sin-actualizaciones.txt"));automatic.Enabled=!current;
-  startup.Checked=false;
+  startup.Checked=any.Checked=false;
+  string reason=XboxTrial.Block();
   startup.Visible=startup.Enabled=!current&&!Xbox.Unknown&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists;
+  any.Visible=true;any.Enabled=reason.Length==0;
+  detail.Top=405;detail.Height=52;
+  detail.Text=any.Enabled?"Opcional. AnyFSE puede cambiar el tipo de dispositivo para todo el equipo. Requiere permisos de administrador.":reason;
+  any.Top=startup.Enabled?368:337;
   try{
    bool found=BraveSetup.Installed();
    brave.Text=found?"Brave detectado. Se mantendrá tu instalación actual.":"Se descargará e instalará Brave automáticamente para navegar en Sala.";
    go.Text=current?(found?"Abrir PC Consolizado":"Instalar Brave y abrir"):existing?"Actualizar y abrir":"Instalar y abrir";
   }catch{brave.Text="No se pudo comprobar Brave. Se volverá a intentar al abrir.";go.Text="Continuar";}
-  detail.Text="El navegador de Sala usa un perfil separado. Se conserva la configuración de inicio existente.";
+ }
+ void Guide(){
+  string exe=Path.Combine(dir,"PC Consolizado.exe");if(!File.Exists(exe))exe=Path.Combine(dir,"SalaPC.exe");
+  if(!File.Exists(exe)){MessageBox.Show("Primero instala PC Consolizado. Después abre de nuevo el instalador y elige Guía de AnyFSE.",Text);return;}
+  Xbox.Read();
+  string guide="En los ajustes de AnyFSE elige un ejecutable personalizado y selecciona:\n\n"+exe+"\n\nArgumento opcional: --anyfse\n\nEn Configuración > Juegos > Modo Xbox elige AnyFSE como inicio y activa la entrada al iniciar sesión si Windows la ofrece. Si no aparece, no se puede garantizar este modo. No se cambiarán tus ajustes automáticamente.\n\n";
+  if(Xbox.Configured||Xbox.Any){MessageBox.Show(guide+"Se detectó una configuración previa. Puedes comprobarla desde Inicio > AnyFSE.",Text);return;}
+  if(MessageBox.Show(guide+"¿Abrir AnyFSE en Microsoft Store?",Text,MessageBoxButtons.YesNo)==DialogResult.Yes)Xbox.OpenAny();
  }
  static void Shortcut(string folder,string dir,string args){
   if(!Directory.Exists(folder))return;
@@ -84,7 +99,9 @@ class Setup:Form{
   link.WorkingDirectory=dir;link.Arguments=args;link.Save();
  }
  async void Install(){
-  working=true;go.Enabled=browse.Enabled=automatic.Enabled=startup.Enabled=false;
+    bool trial=any.Enabled&&any.Checked;
+  if(trial&&MessageBox.Show(this,XboxTrial.Warning,"Inicio Xbox experimental",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+  working=true;go.Enabled=browse.Enabled=automatic.Enabled=startup.Enabled=any.Enabled=false;
   try{
    bool existing=Deploy.IsInstall(dir);
    bool current=existing&&Deploy.Installed(dir)>=Release.Current;
@@ -107,6 +124,17 @@ class Setup:Form{
     }
    }catch(Exception error){
     MessageBox.Show(this,"PC Consolizado está instalado. No se pudo preparar Brave.\n\n"+error.GetBaseException().Message+"\n\nPuedes usar Juegos y volver a ejecutar este instalador para reintentar la instalación del navegador.",Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);
+   }
+   if(trial){
+    summary.Text="Verificando e instalando AnyFSE…";
+    detail.Text="Acepta el aviso de Windows solo desde la misma cuenta. Espera a que termine el registro.";
+    try{
+     await Task.Run(()=>XboxTrial.Install(dir));
+     MessageBox.Show(this,"Windows guardó AnyFSE como inicio de PC Consolizado. Reinicia cuando quieras para probarlo. Si Windows lo ignora, revisa Configuración > Juegos > Modo Xbox.",Text);
+    }catch(Exception failure){
+     MessageBox.Show(this,"PC Consolizado está instalado. La configuración de Xbox no se completó.\n\n"+failure.GetBaseException().Message+"\n\nSi AnyFSE llegó a instalarse, revisa Configuración > Juegos y desinstálalo desde Aplicaciones para revertir sus cambios. No se reinició el PC.",Text);
+     working=false;go.Enabled=browse.Enabled=true;RefreshPath();return;
+    }
    }
    Process.Start(new ProcessStartInfo(Path.Combine(dir,"SalaPC.exe")){WorkingDirectory=dir});working=false;Close();
   }catch(Exception ex){working=false;MessageBox.Show(ex.GetBaseException().Message,Text);go.Enabled=browse.Enabled=true;RefreshPath();}

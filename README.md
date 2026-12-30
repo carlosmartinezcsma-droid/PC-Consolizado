@@ -1,3 +1,5 @@
+> **Beta 3 de inicio Xbox** · [Descargar la beta](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/tag/v0.2.3-beta.3) · [Requisitos, riesgos y reversión de AnyFSE](BETA-XBOX.md). Los enlaces de abajo corresponden a la versión estable.
+
 <p align="center"><img src="docs/img/sala.svg" alt="PC Consolizado para Windows x64" width="100%"></p>
 
 <h1 align="center">Tu PC, listo para jugar desde el sofá</h1>

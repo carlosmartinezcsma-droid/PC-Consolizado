@@ -19,7 +19,10 @@ static class Xbox {
  public static string Home="",AnyApp="";
  public static bool Boot,Active,Unknown;
  public static bool? Supported;
- public static bool Configured { get{return Boot||Active||Home.Length>0;} }
+ public static bool DefaultHome(string home){
+  return String.IsNullOrEmpty(home)||String.Equals(home,"Microsoft.GamingApp_8wekyb3d8bbwe!Microsoft.Xbox.App",StringComparison.OrdinalIgnoreCase);
+ }
+ public static bool Configured { get{return Boot||!DefaultHome(Home);} }
  public static bool Any { get{return Home.StartsWith("ArtemShpynov.AnyFSE",StringComparison.OrdinalIgnoreCase)||AnyApp.Length!=0;} }
  public static bool StartupExists {
   get{
@@ -28,11 +31,12 @@ static class Xbox {
   }
  }
  public static void Read(){
+  Home=AnyApp="";Boot=Active=Unknown=false;Supported=null;
   try{
    Home=Convert.ToString(Registry.GetValue(reg,"GamingHomeApp",""))??"";
    Boot=Convert.ToInt32(Registry.GetValue(reg,"StartupToGamingHome",0))==1;
    using(var packages=Registry.CurrentUser.OpenSubKey(@"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages"))
-    if(packages!=null&&packages.GetSubKeyNames().Any(n=>n.StartsWith("ArtemShpynov.AnyFSE_",StringComparison.OrdinalIgnoreCase)&&n.EndsWith("_by4wjhxmygwn4",StringComparison.OrdinalIgnoreCase)))AnyApp="ArtemShpynov.AnyFSE_by4wjhxmygwn4!App";
+    if(packages!=null&&packages.GetSubKeyNames().Any(n=>n.StartsWith("ArtemShpynov.AnyFSE",StringComparison.OrdinalIgnoreCase)&&n.EndsWith("_by4wjhxmygwn4",StringComparison.OrdinalIgnoreCase)))AnyApp="ArtemShpynov.AnyFSE_by4wjhxmygwn4!App";
   }catch{Unknown=true;}
   try{
    if(IsApiSetImplemented("api-ms-win-gaming-experience-l1-1-0")){
@@ -42,10 +46,14 @@ static class Xbox {
  }
  public static string Info(){
   Read();
-  string state=Active?"Modo Xbox activo":Configured?"Modo Xbox configurado":Supported==true?"Modo Xbox compatible":"Disponibilidad de modo Xbox sin confirmar";
+  string state=Active?"Modo Xbox en uso":Configured?"Inicio de juegos configurado":Home.Length>0?"Xbox de Windows · Sin inicio automático":Supported==true?"Modo Xbox compatible":"Disponibilidad de modo Xbox sin confirmar";
   if(Any)state+=" · AnyFSE detectado";
   if(Boot)state+=" · Inicio Xbox activado";
   return state;
  }
  public static void Settings(){Process.Start(new ProcessStartInfo("ms-settings:gaming-fullscreen"){UseShellExecute=true});}
+ public static void OpenAny(){
+  if(AnyApp.Length!=0)Process.Start(Path.Combine(Environment.SystemDirectory,"explorer.exe"),@"shell:AppsFolder\"+AnyApp);
+  else Process.Start(new ProcessStartInfo("https://apps.microsoft.com/detail/XPFM6KZ5SD704G"){UseShellExecute=true});
+ }
 }
