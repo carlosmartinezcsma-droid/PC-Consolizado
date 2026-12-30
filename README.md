@@ -5,12 +5,12 @@
 <p align="center">Abre un juego de Steam, consulta tus trofeos o pasa a YouTube con el mismo mando.<br>Un menú a pantalla completa en español para tu televisor o monitor.</p>
 
 <p align="center">
-  <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.0/PC-Consolizado-0.2.0-Setup.exe"><img src="docs/img/instalar.svg" width="38%" alt="Descargar instalador para Windows (.exe)"></a>
+  <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/PC-Consolizado-0.2.2-Setup.exe"><img src="docs/img/instalar.svg" width="38%" alt="Descargar instalador para Windows (.exe)"></a>
   &nbsp;
-  <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.0/PC-Consolizado-0.2.0-Portable.zip"><img src="docs/img/portable.svg" width="38%" alt="Descargar versión portable (.zip)"></a>
+  <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/PC-Consolizado-0.2.2-Portable.zip"><img src="docs/img/portable.svg" width="38%" alt="Descargar versión portable (.zip)"></a>
 </p>
 
-<p align="center"><a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/tag/v0.2.0">Versión 0.2.0</a> · 366 MiB por descarga · <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.0/SHA256SUMS.txt">Verificar SHA-256</a></p>
+<p align="center"><a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/tag/v0.2.2">Versión 0.2.2</a> · 366 MiB por descarga · <a href="https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/SHA256SUMS.txt">Verificar SHA-256</a></p>
 
 ![Pestaña Juegos de PC Consolizado con una fila de carátulas, fondo del juego seleccionado, botón Iniciar y progreso de trofeos](docs/img/juegos.jpg)
 
@@ -22,14 +22,14 @@
 
 | Elige una descarga | Cómo empezar |
 | --- | --- |
-| **[Instalador EXE](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.0/PC-Consolizado-0.2.0-Setup.exe)** · Recomendado | Pulsa **Instalar y abrir**. Después usa el acceso **PC Consolizado** del escritorio. Se instala para tu usuario sin pedir permisos de administrador. |
-| **[Portable ZIP](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.0/PC-Consolizado-0.2.0-Portable.zip)** | Extrae **todo** el ZIP en una carpeta con permisos de escritura, por ejemplo `D:\PCConsolizado`. Abre **PC Consolizado.exe** desde esa carpeta. |
+| **[Instalador EXE](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/PC-Consolizado-0.2.2-Setup.exe)** · Recomendado | Pulsa **Instalar y abrir**. Después usa el acceso **PC Consolizado** del escritorio. El instalador añade Brave automáticamente si falta. |
+| **[Portable ZIP](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/PC-Consolizado-0.2.2-Portable.zip)** | Extrae **todo** el ZIP en una carpeta con permisos de escritura, por ejemplo `D:\PCConsolizado`. Abre **PC Consolizado.exe** desde esa carpeta. |
 
-Antes de empezar, cierra otras instancias de Playnite. Reserva **1 GB libre** más espacio para carátulas. Necesitas .NET Framework 4.8 y los componentes multimedia de Windows. El instalador aún no tiene firma digital comercial. Puedes comprobar su integridad con [las sumas de la versión](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.0/SHA256SUMS.txt).
+Antes de empezar, cierra otras instancias de Playnite. Reserva **1 GB libre** más espacio para carátulas y Brave. Necesitas .NET Framework 4.8 y los componentes multimedia de Windows. El instalador aún no tiene firma digital comercial. Puedes comprobar su integridad con [las sumas de la versión](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases/download/v0.2.2/SHA256SUMS.txt).
 
 La primera vez, deja que termine la importación de juegos y carátulas. Mientras tanto, entra en **Multimedia → Sala Multimedia** para explorar el resto del menú.
 
-> **¿Ya usas Sala PC 0.1.0 o 0.1.1?** Cierra Playnite y Multimedia y ejecuta el instalador de la 0.2.0 una última vez. Comprueba qué carpeta ha detectado. Si tienes dos instalaciones o usas el portable, pulsa **Elegir carpeta** y selecciona la que contiene tu `SalaPC.exe`. Pulsa **Actualizar y abrir**. No extraigas el ZIP encima de una biblioteca existente.
+> **¿Ya usas Sala PC 0.1.0 o 0.1.1?** Cierra Playnite y Multimedia y ejecuta el instalador de la 0.2.2 una última vez. Comprueba qué carpeta ha detectado. Si tienes dos instalaciones o usas el portable, pulsa **Elegir carpeta** y selecciona la que contiene tu `SalaPC.exe`. Pulsa **Actualizar y abrir**. No extraigas el ZIP encima de una biblioteca existente.
 
 ## Actualizaciones
 
@@ -58,10 +58,9 @@ La firma comprueba las actualizaciones que recibe el lanzador. El instalador ini
 | --- | --- |
 | Mantener mi inicio actual | Deja las opciones de inicio sin marcar. Si ya se detecta una configuración, el instalador la conserva. |
 | Entrar en modo Xbox | Pulsa **Ajustes de Xbox**. En **Configuración → Juegos → Modo Xbox**, activa la opción si está disponible. La entrada automática al iniciar sesión solo aparece en algunos equipos. [Guía de Microsoft](https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/10/windows-gaming-full-screen-experience) |
-| Abrir PC Consolizado como inicio de Xbox | Si Windows permite elegir una aplicación de inicio, usa **Guía de AnyFSE**. En [AnyFSE](https://github.com/ashpynov/AnyFSE), elige el ejecutable personalizado `PC Consolizado.exe` y el argumento opcional `--anyfse`. Selecciona AnyFSE en Windows y activa la entrada al inicio si está disponible. |
 | Abrir el menú al iniciar sesión sin usar Xbox | En una instalación sin inicio configurado, marca **Abrir PC Consolizado al iniciar sesión en el escritorio de Windows**. Esto crea un acceso en la carpeta Inicio de tu usuario. |
 
-Si ya utilizas AnyFSE con Playnite, conserva esa elección o cambia tú mismo su destino al lanzador para recibir las actualizaciones. El instalador no sustituye tu aplicación de inicio, no instala AnyFSE en silencio ni fuerza características ocultas del sistema.
+La edición estable no instala ni configura AnyFSE. Si ya lo utilizas, conserva tu configuración de inicio.
 
 ## Juegos y trofeos
 
@@ -93,7 +92,11 @@ Entra directamente a **YouTube**, **HBO Max**, **Crunchyroll** o **Navegador web
 
 **Calidad de vídeo.** PC Consolizado intenta seleccionar la mayor calidad disponible en reproductores compatibles. Pulsa **Vista** para consultar la resolución que detecta el reproductor. Un televisor 4K puede recibir vídeo a 720p o 1080p según el título, el plan, el navegador y el DRM.
 
-**Servicios externos.** Se abren en perfiles separados de Chrome, Brave o Edge, en ese orden de preferencia. Las plataformas pueden pedir una cuenta, suscripción o verificación y variar según el país. PC Consolizado incluye filtros locales para ciertos anuncios, sin garantía de bloquearlos todos.
+**Navegador de Sala.** Usa exclusivamente [Brave](https://brave.com/download/) con un perfil separado. Al ejecutar el EXE, si Brave ya existe, se conserva tal como está. Si falta, se descarga el [instalador silencioso oficial x64](https://github.com/brave/brave-browser/releases/latest) y se verifica su firma en Windows antes de instalar. Necesitas conexión a Internet. Si falla la descarga, puedes usar Juegos y volver a ejecutar el EXE más tarde.
+
+El ZIP portable y las actualizaciones automáticas solo actualizan PC Consolizado. Si no tienes Brave, ejecuta el EXE de esta versión y elige tu carpeta de instalación. La primera vez que abras el navegador de Sala es posible que tengas que iniciar sesión en las páginas que usabas en el navegador integrado anterior.
+
+**Otros servicios externos.** Se abren en perfiles separados de Chrome, Brave o Edge, en ese orden de preferencia. Las plataformas pueden pedir una cuenta, suscripción o verificación y variar según el país. PC Consolizado incluye filtros locales para ciertos anuncios, sin garantía de bloquearlos todos.
 
 <details>
 <summary><strong>Cómo activar el control avanzado y el indicador de resolución en Crunchyroll</strong></summary>
@@ -115,7 +118,7 @@ Referencia para mando Xbox o compatible con XInput. Los controles de cada juego 
 
 | Botón | En Sala Multimedia |
 | --- | --- |
-| **Cruceta** y **A** | Muévete por las tarjetas, enlaces o letras y confirma la selección. |
+| **Cruceta** y **A** | Muévete por las tarjetas, enlaces o letras y confirma la selección. Mantén la cruceta pulsada para desplazarte más rápido por el teclado. |
 | **B** | Cierra el teclado o retrocede. En el menú principal de Multimedia vuelve a Playnite. |
 | **Y** | Vuelve al menú de Multimedia desde un servicio compatible. |
 | **X** | Abre la barra de búsqueda en el navegador. Con el teclado abierto, borra una letra. En reproductores compatibles alterna pausa y reproducción. |
@@ -156,7 +159,7 @@ Cierra PC Consolizado y guarda tus datos. Si lo configuraste en AnyFSE, elige ot
 
 ## Colabora
 
-La versión 0.2.0 se ha probado en un equipo con Windows 11. Si la pruebas en otro equipo, [cuéntanos cómo te fue](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/issues/new). Indica tu versión de Windows, el mando, la pantalla y los pasos para reproducir el problema. Oculta cualquier dato personal en las capturas.
+La versión 0.2.2 se ha probado en un equipo con Windows 11. Si la pruebas en otro equipo, [cuéntanos cómo te fue](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/issues/new). Indica tu versión de Windows, el mando, la pantalla y los pasos para reproducir el problema. Oculta cualquier dato personal en las capturas.
 
 [Guía de compilación](BUILD.md) · [Historial de versiones](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/releases) · [Informar de un problema](https://github.com/carlosmartinezcsma-droid/PC-Consolizado/issues)
 

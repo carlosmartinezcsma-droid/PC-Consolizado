@@ -9,7 +9,7 @@ class Smoke {
  static void Assert(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("OK "+name);}
  static string Hash(string path){using(var s=File.OpenRead(path))return Release.Hash(s);}
  static void Fixture(string root){
-  foreach(string file in new[]{"SalaPC.exe","Playnite.FullscreenApp.exe","Multimedia/CouchSala.exe","Multimedia/resources/app/src/sala.css","config.json","fullscreenConfig.json","library/games.db","ExtensionsData/example/settings.json","Multimedia/Perfil/Local State","Multimedia/Perfil/ext-browser/Default/Network/Cookies","Multimedia/Perfil/Crunchyroll/Default/Preferences","Multimedia/resources/app/config.json","Themes/custom/test.txt"}){
+  foreach(string file in new[]{"SalaPC.exe","Playnite.FullscreenApp.exe","Multimedia/CouchSala.exe","Multimedia/resources/app/src/sala.css","config.json","fullscreenConfig.json","library/games.db","ExtensionsData/example/settings.json","Multimedia/Perfil/Local State","Multimedia/Perfil/BraveWeb/Default/Network/Cookies","Multimedia/Perfil/ext-browser/Default/Network/Cookies","Multimedia/Perfil/Crunchyroll/Default/Preferences","Multimedia/resources/app/config.json","Themes/custom/test.txt"}){
    string path=Path.Combine(root,file);Directory.CreateDirectory(Path.GetDirectoryName(path));
    if(!File.Exists(path)||file.EndsWith("config.json")||file.EndsWith("Config.json"))File.WriteAllText(path,"test-"+Guid.NewGuid());
   }
@@ -33,7 +33,7 @@ class Smoke {
   File.WriteAllText(Path.Combine(path,"Consola.dll"),"previous");
   using(var test=new MemoryStream()){
    using(var z=new ZipArchive(test,ZipArchiveMode.Create,true)){
-    foreach(string file in new[]{"alpha.dat","SalaPC.exe","Playnite.FullscreenApp.exe","config.json","library/games.db","Multimedia/Perfil/Local State","Consola.dll","version.pc"}){
+    foreach(string file in new[]{"alpha.dat","SalaPC.exe","Playnite.FullscreenApp.exe","config.json","library/games.db","Multimedia/Perfil/Local State","Multimedia/Perfil/BraveWeb/Default/Network/Cookies","Consola.dll","version.pc"}){
      using(var sw=new StreamWriter(z.CreateEntry(file).Open()))sw.Write(file=="version.pc"?Release.Current.ToString():"changed");
     }
    }

@@ -5,5 +5,5 @@ Copy-Item LEEME.md "$dst\LEEME.md"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip="dist\PC-Consolizado-$version-Portable.zip"
 [IO.Compression.ZipFile]::CreateFromDirectory("$pwd\$dst","$pwd\$zip",[IO.Compression.CompressionLevel]::Optimal,$false)
-Compile-Sala /target:winexe /platform:x64 "/out:dist\PC-Consolizado-$version-Setup.exe" "/resource:$zip,Sala.zip" @shared /r:System.Drawing.dll /r:Microsoft.CSharp.dll setup\Setup.cs setup\Xbox.cs
+Compile-Sala /target:winexe /platform:x64 "/out:dist\PC-Consolizado-$version-Setup.exe" "/resource:$zip,Sala.zip" @shared /r:System.Drawing.dll /r:Microsoft.CSharp.dll setup\Setup.cs setup\Xbox.cs setup\BraveSetup.cs
 Get-ChildItem dist\*.exe,dist\*.zip|ForEach-Object {((Get-FileHash $_.FullName).Hash.ToLower()+'  '+$_.Name)}|Set-Content dist\SHA256SUMS.txt -Encoding ascii

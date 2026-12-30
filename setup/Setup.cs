@@ -12,8 +12,8 @@ class Setup:Form{
  static readonly string Programs=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs");
  static readonly string DefaultDir=Path.Combine(Programs,"PCConsolizado");
  string dir=DefaultDir;
- Label pathLabel,detail,summary;
- CheckBox startup,automatic,any;
+ Label pathLabel,detail,summary,brave;
+ CheckBox startup,automatic;
  Button go,browse;
  ProgressBar bar;
  bool working;
@@ -49,13 +49,11 @@ class Setup:Form{
   Line("Inicio de Windows",209,28,12,true);
   Line(Xbox.Info(),243,44);
   Btn("Ajustes de Xbox",29,290,168,Xbox.Settings);
-  Btn("Guía de AnyFSE",207,290,174,Guide);
-  Btn("Ver estado",391,290,145,()=>MessageBox.Show(Xbox.Info(),Text));
+
+  Btn("Ver estado",207,290,145,()=>MessageBox.Show(Xbox.Info(),Text));
   startup=Option("Abrir PC Consolizado al iniciar sesión en el escritorio de Windows",337);
-  any=Option("Configurar AnyFSE al terminar (opcional, requiere modo Xbox compatible)",368);
-  any.CheckedChanged+=delegate{if(any.Checked)startup.Checked=false;};
-  startup.CheckedChanged+=delegate{if(startup.Checked)any.Checked=false;};
-  detail=Line("",410,52);
+  brave=Line("",373,45,10,true);
+  detail=Line("",422,48);
   bar=new ProgressBar{Left=30,Top=475,Width=580,Height=5};Controls.Add(bar);
   go=Btn("Instalar y abrir",29,496,245,Install);go.BackColor=Color.FromArgb(25,97,191);
   Btn("Cancelar",478,496,132,Close);
@@ -68,19 +66,14 @@ class Setup:Form{
   summary.Text=!existing?"Nueva instalación para tu usuario":current?"Ya está instalado. Se conservan los archivos.":"Actualizar sin borrar biblioteca, perfiles ni ajustes";
   pathLabel.Text=dir;
   automatic.Checked=!File.Exists(Path.Combine(dir,"sin-actualizaciones.txt"));automatic.Enabled=!current;
-  startup.Checked=any.Checked=false;
-  startup.Visible=any.Visible=startup.Enabled=any.Enabled=!current&&!Xbox.Unknown&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists;
-  detail.Top=startup.Enabled?408:348;detail.Height=startup.Enabled?58:90;
-  detail.Text=startup.Enabled?"Opcional. Usa Ajustes de Xbox para activar el modo Xbox si Windows lo ofrece. El inicio en el escritorio es una alternativa independiente.":"Se conservará el inicio actual. PC Consolizado no modificará Windows ni AnyFSE. Si quieres usarlo como inicio de Xbox, consulta la guía de AnyFSE.";
-  go.Text=current?"Abrir PC Consolizado":existing?"Actualizar y abrir":"Instalar y abrir";
- }
- void Guide(){
-  string exe=Path.Combine(dir,"PC Consolizado.exe");if(!File.Exists(exe))exe=Path.Combine(dir,"SalaPC.exe");
-  if(!File.Exists(exe)){MessageBox.Show("Primero instala PC Consolizado. Después abre de nuevo el instalador y elige Guía de AnyFSE.",Text);return;}
-  Xbox.Read();
-  string guide="En los ajustes de AnyFSE elige un ejecutable personalizado y selecciona:\n\n"+exe+"\n\nArgumento opcional: --anyfse\n\nEn Configuración > Juegos > Modo Xbox elige AnyFSE como inicio y activa la entrada al iniciar sesión si Windows la ofrece. Si no aparece, no se puede garantizar este modo. No se cambiarán tus ajustes automáticamente.\n\n";
-  if(Xbox.Configured||Xbox.Any){MessageBox.Show(guide+"Se detectó una configuración previa. Puedes comprobarla desde Inicio > AnyFSE.",Text);return;}
-  if(MessageBox.Show(guide+"¿Abrir AnyFSE en Microsoft Store?",Text,MessageBoxButtons.YesNo)==DialogResult.Yes)Xbox.OpenAny();
+  startup.Checked=false;
+  startup.Visible=startup.Enabled=!current&&!Xbox.Unknown&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists;
+  try{
+   bool found=BraveSetup.Installed();
+   brave.Text=found?"Brave detectado. Se mantendrá tu instalación actual.":"Se descargará e instalará Brave automáticamente para navegar en Sala.";
+   go.Text=current?(found?"Abrir PC Consolizado":"Instalar Brave y abrir"):existing?"Actualizar y abrir":"Instalar y abrir";
+  }catch{brave.Text="No se pudo comprobar Brave. Se volverá a intentar al abrir.";go.Text="Continuar";}
+  detail.Text="El navegador de Sala usa un perfil separado. Se conserva la configuración de inicio existente.";
  }
  static void Shortcut(string folder,string dir,string args){
   if(!Directory.Exists(folder))return;
@@ -91,7 +84,7 @@ class Setup:Form{
   link.WorkingDirectory=dir;link.Arguments=args;link.Save();
  }
  async void Install(){
-  working=true;go.Enabled=browse.Enabled=automatic.Enabled=startup.Enabled=any.Enabled=false;
+  working=true;go.Enabled=browse.Enabled=automatic.Enabled=startup.Enabled=false;
   try{
    bool existing=Deploy.IsInstall(dir);
    bool current=existing&&Deploy.Installed(dir)>=Release.Current;
@@ -104,7 +97,17 @@ class Setup:Form{
     Xbox.Read();
     if(startup.Checked&&!Xbox.Configured&&!Xbox.Any&&!Xbox.StartupExists&&!Xbox.Unknown)Shortcut(Environment.GetFolderPath(Environment.SpecialFolder.Startup),dir,"--inicio");
    }
-   if(any.Checked&&!current){Guide();working=false;Close();return;}
+   try{
+    if(!BraveSetup.Installed()){
+     summary.Text="Preparando Brave para Multimedia…";
+     brave.Text="Descargando Brave desde su publicación oficial…";bar.Value=0;
+     var progress=new Progress<int>(i=>{bar.Value=i;if(i>=95)brave.Text="Verificando e instalando Brave…";});
+     await Task.Run(()=>BraveSetup.Ensure(BraveSetup.Installed,BraveSetup.Download,BraveSetup.Launch,progress));
+     bar.Value=100;
+    }
+   }catch(Exception error){
+    MessageBox.Show(this,"PC Consolizado está instalado. No se pudo preparar Brave.\n\n"+error.GetBaseException().Message+"\n\nPuedes usar Juegos y volver a ejecutar este instalador para reintentar la instalación del navegador.",Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);
+   }
    Process.Start(new ProcessStartInfo(Path.Combine(dir,"SalaPC.exe")){WorkingDirectory=dir});working=false;Close();
   }catch(Exception ex){working=false;MessageBox.Show(ex.GetBaseException().Message,Text);go.Enabled=browse.Enabled=true;RefreshPath();}
  }

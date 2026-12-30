@@ -1,6 +1,6 @@
-# PC Consolizado · 0.2.0
+# PC Consolizado · 0.2.2
 
-Windows 10/11 x64 con .NET Framework 4.8. Cierra Playnite y Multimedia antes de instalar. Necesitas 1 GB para la instalación más espacio para carátulas. Reserva 2 GB adicionales para actualizar.
+Windows 10/11 x64 con .NET Framework 4.8. Cierra Playnite y Multimedia antes de instalar. Necesitas 1 GB para PC Consolizado más espacio para carátulas y Brave. Reserva 2 GB adicionales para actualizar.
 
 ## Primer uso y actualización de Sala PC
 
@@ -17,7 +17,7 @@ Windows 10/11 x64 con .NET Framework 4.8. Cierra Playnite y Multimedia antes de 
 
 El instalador comprueba lo que informa Windows y si hay un inicio configurado. No cambia el registro del modo Xbox. Abre Ajustes de Xbox para consultar la disponibilidad real. En equipos compatibles elige una aplicación de inicio y activa la entrada al iniciar sesión si Windows ofrece esa opción. El modo Xbox no es obligatorio.
 
-AnyFSE permite elegir un ejecutable personalizado. Selecciona «PC Consolizado.exe» con el argumento --anyfse y sin privilegios de administrador. Si ya tienes AnyFSE, conservamos el inicio que elegiste. En equipos sin configurar se ofrece también abrir PC Consolizado en el escritorio al iniciar sesión. Es una alternativa independiente del modo Xbox.
+El instalador estable no instala ni configura AnyFSE. El inicio opcional en el escritorio de Windows se ofrece si no se detecta un inicio existente.
 
 ## Información y soporte
 
@@ -36,7 +36,7 @@ Se buscan juegos instalados mediante las integraciones de Steam, Epic y Xbox. La
 
 ## Multimedia y privacidad
 
-Las webs externas requieren Chrome, Brave o Edge instalado. Se intenta en ese orden. Usan perfiles separados y algunas requieren iniciar sesión o suscripción. El perfil de los servicios externos compatibles utiliza un puerto local de depuración dinámico para los controles. No lo uses para navegar por sitios sensibles ni compartas el perfil. El buscador utiliza Brave Search. Playnite y sus extensiones pueden descargar metadatos e imágenes. Los datos se guardan dentro de Sala, aunque Windows y los servicios externos pueden crear archivos temporales y registros propios. Las credenciales protegidas por Windows no siempre se trasladan entre equipos.
+El navegador de Sala solo usa Brave. El EXE lo instala desde la publicación oficial si falta, tras comprobar su firma. Si ya está instalado, se conserva. El ZIP portable y el actualizador no instalan navegadores. Puedes ejecutar de nuevo el EXE para añadir Brave. Otros servicios externos pueden usar Chrome, Brave o Edge. Usan perfiles separados y algunas requieren iniciar sesión o suscripción. El perfil de los servicios externos compatibles utiliza un puerto local de depuración dinámico para los controles. No lo uses para navegar por sitios sensibles ni compartas el perfil. El buscador utiliza Brave Search. Playnite y sus extensiones pueden descargar metadatos e imágenes. Los datos se guardan dentro de Sala, aunque Windows y los servicios externos pueden crear archivos temporales y registros propios. Las credenciales protegidas por Windows no siempre se trasladan entre equipos.
 
 En Crunchyroll el control básico utiliza el auxiliar de Windows. Para integrar la selección avanzada y el indicador de resolución se incluye una extensión opcional en Multimedia\resources\app\Indicador. En el perfil exclusivo de Crunchyroll abre la página de extensiones, activa el modo de desarrollador, elige **Cargar descomprimida** y selecciona esa carpeta. El navegador requiere autorización local. Las webs y sus medidas de compatibilidad pueden cambiar.
 

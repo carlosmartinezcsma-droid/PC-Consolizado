@@ -58,9 +58,38 @@ static class AutoGames {
    Request("library");
   });
  }
+ // Classify as soon as Playnite imports a title, independently of the metadata queue.
+ static void Classify(IEnumerable<Guid> ids){
+  var batch=ids.Distinct().ToArray();
+  if(batch.Length==0)return;
+  System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,new Action(delegate{
+   foreach(var id in batch)try{
+    var db=Datos.Api.Database;
+    var g=db.Games.Get(id);
+    if(g==null)continue;
+    var cats=new List<Guid>(g.CategoryIds??new List<Guid>());
+    bool app=App(g),should=g.IsInstalled&&!app;
+    bool change=should!=cats.Contains(games);
+    if(change){
+     if(should)cats.Add(games);else cats.RemoveAll(x=>x==games);
+     g.CategoryIds=cats;
+    }
+    if(app&&String.IsNullOrEmpty(g.CoverImage)&&!String.IsNullOrEmpty(g.Icon)){
+     g.CoverImage=g.Icon;change=true;
+    }
+    if(change)db.Games.Update(g);
+   }catch(Exception ex){Error(ex);}
+  }));
+ }
  public static void Start(string path){
   UI(delegate{
    data=path;Directory.CreateDirectory(data);games=Sala.Setup();
+   var collection=Datos.Api.Database.Games;
+   collection.ItemCollectionChanged+=(s,e)=>Classify(e.AddedItems.Select(x=>x.Id));
+   collection.ItemUpdated+=(s,e)=>Classify(e.UpdatedItems.Where(x=>x.NewData!=null&&
+     (x.OldData==null||x.OldData.IsInstalled!=x.NewData.IsInstalled||x.OldData.Icon!=x.NewData.Icon||
+     (x.NewData.CategoryIds!=null&&x.NewData.CategoryIds.Contains(games))!=(!App(x.NewData)&&x.NewData.IsInstalled))).Select(x=>x.NewData.Id));
+   Classify(collection.Select(x=>x.Id));
    menu=System.Windows.Application.Current.MainWindow;
    timer=new DispatcherTimer(DispatcherPriority.Background,System.Windows.Application.Current.Dispatcher);
    timer.Interval=period;
@@ -161,7 +190,8 @@ static class AutoGames {
    try{foreach(var f in Directory.GetFiles(folder,"appmanifest_*.acf")){
     try{
      string id=Path.GetFileNameWithoutExtension(f).Substring(12),raw=File.ReadAllText(f);
-     if(!Regex.IsMatch(raw,"\"StateFlags\"\\s+\"4\""))continue;
+     int flags;
+     if(!Int32.TryParse(Regex.Match(raw,"\"StateFlags\"\\s+\"([0-9]+)\"").Groups[1].Value,out flags)||(flags&4)==0)continue;
      string sub=Regex.Match(raw,"\"installdir\"\\s+\"([^\"/\\\\]+)\"").Groups[1].Value;
      string path=Path.Combine(folder,"common",sub);
      if(sub!=""&&sub!="."&&sub!=".."&&Directory.Exists(path))manifests[id]=path;

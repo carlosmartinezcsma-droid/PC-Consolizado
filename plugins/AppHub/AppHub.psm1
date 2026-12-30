@@ -51,9 +51,9 @@ function Get-AppCandidates([bool]$Broad) {
     # Start menu links: user-specific first; launch target and arguments are preserved.
     $shell = New-Object -ComObject WScript.Shell
     try {
-        foreach ($root in @([Environment]::GetFolderPath('Programs'),[Environment]::GetFolderPath('CommonPrograms'))) {
+        foreach ($root in @([Environment]::GetFolderPath('Programs'),[Environment]::GetFolderPath('CommonPrograms'),[Environment]::GetFolderPath('DesktopDirectory'),[Environment]::GetFolderPath('CommonDesktopDirectory'))) {
             if (!$root -or !(Test-Path -LiteralPath $root)) { continue }
-            foreach ($link in @(Get-ChildItem -LiteralPath $root -Filter '*.lnk' -File -Recurse -ErrorAction SilentlyContinue | Sort-Object FullName)) {
+            foreach ($link in @(Get-ChildItem -LiteralPath $root -Filter '*.lnk' -File -Recurse:($root -in @([Environment]::GetFolderPath('Programs'),[Environment]::GetFolderPath('CommonPrograms'))) -ErrorAction SilentlyContinue | Sort-Object FullName)) {
                 $sc = $null
                 try {
                     $sc = $shell.CreateShortcut($link.FullName)
@@ -107,6 +107,7 @@ function Get-AppCandidates([bool]$Broad) {
         @('Microsoft Edge', "$pf86\Microsoft\Edge\Application\msedge.exe", ''),
         @('Mozilla Firefox', "$pf\Mozilla Firefox\firefox.exe", ''),
         @('Brave', "$pf\BraveSoftware\Brave-Browser\Application\brave.exe", ''),
+        @('Brave', "$local\BraveSoftware\Brave-Browser\Application\brave.exe", ''),
         @('VLC', "$pf\VideoLAN\VLC\vlc.exe", ''),
         @('Spotify', "$env:APPDATA\Spotify\Spotify.exe", ''),
         @('Telegram', "$env:APPDATA\Telegram Desktop\Telegram.exe", ''),
@@ -273,7 +274,7 @@ function Sync-AppHub([bool]$Interactive,[bool]$Broad) {
                     if ($c.Kind -eq 'File') { $g.InstallDirectory = $c.Working }
                     $db.Games.Add($g)
                     Save-AppIcon $db $g $c
-                    if ($g.Icon) { $db.Games.Update($g) }
+                    if ($g.Icon) { $g.CoverImage=$g.Icon; $db.Games.Update($g) }
                     $names[(Normalize-AppName $c.Name)] = $true; $launches[$launchKey] = $g; $existing[$id] = $g
                     $added++
                 } catch { $errors++; Write-AppHubLog "AppHub $($c.Name): $($_.Exception.Message)" }

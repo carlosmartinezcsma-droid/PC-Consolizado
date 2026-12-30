@@ -48,8 +48,4 @@ static class Xbox {
   return state;
  }
  public static void Settings(){Process.Start(new ProcessStartInfo("ms-settings:gaming-fullscreen"){UseShellExecute=true});}
- public static void OpenAny(){
-  if(AnyApp.Length!=0)Process.Start(Path.Combine(Environment.SystemDirectory,"explorer.exe"),@"shell:AppsFolder\"+AnyApp);
-  else Process.Start(new ProcessStartInfo("https://apps.microsoft.com/detail/XPFM6KZ5SD704G"){UseShellExecute=true});
- }
 }
